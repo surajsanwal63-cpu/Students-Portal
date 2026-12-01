@@ -103,7 +103,7 @@
       <form id="form-student">
         <div class="form-group">
           <label>Full Name</label>
-          <input type="text" id="s-name" placeholder="e.g. Richa Rawat" required />
+          <input type="text" id="s-name" placeholder="e.g. Richa" required />
         </div>
         <div class="form-group">
           <label>Student Roll No. / ID</label>
@@ -124,11 +124,11 @@
       <form id="form-admin" style="display:none;">
         <div class="form-group">
           <label>Admin ID</label>
-          <input type="text" id="a-id" value="admin" required />
+          <input type="text" id="a-id" value="surajsanwal" required />
         </div>
         <div class="form-group">
           <label>Password</label>
-          <input type="password" id="a-pass" value="admin123" required />
+          <input type="password" id="a-pass" value="6398655543" required />
         </div>
         <button type="submit" class="btn-primary">Login as Admin</button>
       </form>
@@ -248,14 +248,14 @@
     };
 
     function getDB() {
-      let d = localStorage.getItem('cc_db_v2');
+      let d = localStorage.getItem('cc_db_v3');
       if (!d) {
-        localStorage.setItem('cc_db_v2', JSON.stringify(defaultDB));
+        localStorage.setItem('cc_db_v3', JSON.stringify(defaultDB));
         return defaultDB;
       }
       return JSON.parse(d);
     }
-    function saveDB(db) { localStorage.setItem('cc_db_v2', JSON.stringify(db)); }
+    function saveDB(db) { localStorage.setItem('cc_db_v3', JSON.stringify(db)); }
 
     function switchRole(role) {
       document.getElementById('btn-st').classList.toggle('active', role === 'student');
@@ -266,7 +266,7 @@
 
     function resetApp() {
       if(confirm("Reset database?")) {
-        localStorage.removeItem('cc_db_v2');
+        localStorage.removeItem('cc_db_v3');
         localStorage.removeItem('cc_session');
         location.reload();
       }
@@ -296,7 +296,6 @@
     function renderUI(isAdmin) {
       const db = getDB();
       
-      // Notices
       let nHtml = "";
       db.notices.forEach(n => {
         let del = isAdmin ? `<button class="delete-btn" onclick="delNotice(${n.id})">Delete</button>` : '';
@@ -305,7 +304,6 @@
       document.getElementById('home-notices').innerHTML = nHtml;
       document.getElementById('all-notices').innerHTML = nHtml;
 
-      // Materials
       let mHtml = "";
       db.materials.forEach(m => {
         mHtml += `<div class="list-item"><div><strong>${m.title}</strong></div><button class="download-btn" onclick="downloadPDF('${m.title}', '${m.content}')">Download PDF</button></div>`;
@@ -319,9 +317,9 @@
       document.getElementById('dashboard-screen').style.display = 'block';
 
       if(session.role === 'admin') {
-        document.getElementById('d-name').textContent = "Admin Control";
+        document.getElementById('d-name').textContent = "Admin Control (Suraj Sanwal)";
         document.getElementById('d-course').textContent = "Faculty Panel";
-        document.getElementById('d-id').textContent = "ADMIN";
+        document.getElementById('d-id').textContent = "SURAJ_ADMIN";
         document.getElementById('nav-admin').style.display = 'inline-block';
         renderUI(true);
         switchTab('admin');
@@ -344,7 +342,6 @@
       }
     }
 
-    // Student Login Handler
     document.getElementById('form-student').addEventListener('submit', (e) => {
       e.preventDefault();
       const session = {
@@ -357,10 +354,12 @@
       startApp(session);
     });
 
-    // Admin Login Handler
     document.getElementById('form-admin').addEventListener('submit', (e) => {
       e.preventDefault();
-      if(document.getElementById('a-id').value === 'admin' && document.getElementById('a-pass').value === 'admin123') {
+      const idInput = document.getElementById('a-id').value.trim();
+      const passInput = document.getElementById('a-pass').value.trim();
+
+      if(idInput === 'surajsanwal' && passInput === '6398655543') {
         const session = { role: 'admin' };
         localStorage.setItem('cc_session', JSON.stringify(session));
         startApp(session);
@@ -369,7 +368,6 @@
       }
     });
 
-    // Admin: Add Student Data
     document.getElementById('admin-add-stu').addEventListener('submit', (e) => {
       e.preventDefault();
       const db = getDB();
@@ -386,7 +384,6 @@
       alert("✅ Student data saved successfully!");
     });
 
-    // Admin: Add Notice
     document.getElementById('admin-add-notice').addEventListener('submit', (e) => {
       e.preventDefault();
       const db = getDB();
@@ -409,21 +406,18 @@
       renderUI(true);
     }
 
-    // Tabs
     function switchTab(t) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
       document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === `tab-${t}`));
     }
     document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
-    // Logout
     document.getElementById('logout-btn').addEventListener('click', () => {
       localStorage.removeItem('cc_session');
       document.getElementById('dashboard-screen').style.display = 'none';
       document.getElementById('login-screen').style.display = 'flex';
     });
 
-    // Auto Load Session
     window.addEventListener('DOMContentLoaded', () => {
       let s = localStorage.getItem('cc_session');
       if(s) startApp(JSON.parse(s));
