@@ -3,167 +3,204 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CampusConnect | Student Academic Portal</title>
+  <title>CampusConnect Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #1e3a8a;
-      --primary-light: #2563eb;
-      --accent: #f59e0b;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      --page-bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
       --border: #e2e8f0;
+      --header-bg: #1e3a8a;
+    }
+
+    body.dark-mode {
+      --page-bg: #0f172a;
+      --card-bg: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --header-bg: #020617;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', sans-serif;
     }
 
     body {
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      background-color: var(--page-bg);
+      color: var(--text-main);
+      transition: background 0.3s, color 0.3s;
     }
 
-    /* ================= AUTH SCREEN ================= */
-    #auth-screen {
+    /* LOGIN SECTION */
+    #login-screen {
       min-height: 100vh;
+      background: var(--bg-gradient);
       display: flex;
-      flex-direction: column;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       padding: 20px;
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
     }
 
-    .auth-card {
-      background: var(--card);
+    .login-card {
+      background: #ffffff;
+      color: #0f172a;
       width: 100%;
-      max-width: 420px;
+      max-width: 400px;
+      padding: 32px 28px;
       border-radius: 16px;
-      padding: 32px 26px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+      text-align: center;
     }
 
     .logo-badge {
       width: 56px;
       height: 56px;
-      background: var(--primary);
-      color: white;
-      border-radius: 14px;
-      display: flex;
+      background: #1e3a8a;
+      color: #fff;
+      font-weight: 700;
+      font-size: 20px;
+      border-radius: 12px;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
-      font-weight: 800;
-      margin: 0 auto 14px;
+      margin-bottom: 16px;
     }
 
-    .auth-card h1 {
-      text-align: center;
-      font-size: 1.4rem;
-      color: var(--text);
-      margin-bottom: 4px;
+    .login-card h1 {
+      font-size: 22px;
+      margin-bottom: 6px;
     }
 
-    .auth-card p.sub {
-      text-align: center;
-      font-size: 0.88rem;
-      color: var(--muted);
+    .login-card p.subtitle {
+      font-size: 13px;
+      color: #64748b;
       margin-bottom: 24px;
     }
 
     .form-group {
-      margin-bottom: 15px;
+      text-align: left;
+      margin-bottom: 16px;
     }
 
     .form-group label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 13px;
       font-weight: 600;
       margin-bottom: 6px;
       color: #334155;
     }
 
-    .form-control {
+    .form-group input,
+    .form-group select {
       width: 100%;
-      padding: 11px 13px;
-      border: 1.5px solid var(--border);
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 14px;
       outline: none;
-      transition: 0.2s;
+      transition: border 0.2s;
     }
 
-    .form-control:focus {
-      border-color: var(--primary-light);
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: #2563eb;
+    }
+
+    .error-msg {
+      color: #dc2626;
+      font-size: 12px;
+      margin-top: 4px;
+      display: none;
     }
 
     .btn-primary {
       width: 100%;
-      background: var(--primary-light);
-      color: white;
+      background: #2563eb;
+      color: #fff;
       border: none;
       padding: 12px;
       border-radius: 8px;
-      font-size: 1rem;
+      font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      margin-top: 6px;
+      margin-top: 8px;
       transition: background 0.2s;
     }
 
     .btn-primary:hover {
-      background: var(--primary);
+      background: #1d4ed8;
     }
 
-    .helper-note {
+    .footer-note {
+      font-size: 11px;
+      color: #94a3b8;
       margin-top: 16px;
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--muted);
     }
 
-    /* ================= PORTAL LAYOUT ================= */
-    #app-screen {
+    /* DASHBOARD SECTION */
+    #dashboard-screen {
       display: none;
-      flex-direction: column;
       min-height: 100vh;
     }
 
-    .navbar {
-      background: var(--primary);
-      color: white;
+    header {
+      background: var(--header-bg);
+      color: #fff;
       padding: 14px 20px;
+    }
+
+    .top-bar {
+      max-width: 960px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     }
 
-    .nav-brand {
-      font-weight: 700;
-      font-size: 1.1rem;
+    .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
     }
 
-    .nav-tabs {
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-sm {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-sm:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    nav.tabs {
+      max-width: 960px;
+      margin: 14px auto 0;
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      background: #172554;
-      padding: 10px 16px;
+      padding-bottom: 4px;
     }
 
     .tab-btn {
@@ -171,312 +208,430 @@
       color: #cbd5e1;
       border: none;
       padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
     }
 
     .tab-btn.active {
-      background: var(--primary-light);
-      color: white;
+      background: #2563eb;
+      color: #fff;
     }
 
-    .logout-btn {
-      background: rgba(255, 255, 255, 0.15);
-      color: white;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .container {
-      width: 100%;
+    main {
       max-width: 960px;
-      margin: 22px auto;
-      padding: 0 16px;
-      flex: 1;
+      margin: 20px auto;
+      padding: 0 16px 40px;
     }
 
-    /* Profile Banner */
-    .welcome-card {
-      background: linear-gradient(120deg, #1e3a8a, #3b82f6);
-      color: white;
+    /* Welcome Banner */
+    .welcome-banner {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 22px 24px;
       border-radius: 14px;
-      padding: 24px;
-      margin-bottom: 22px;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
+      gap: 12px;
+      margin-bottom: 20px;
     }
 
-    .welcome-card h2 {
-      font-size: 1.4rem;
+    .welcome-banner h2 {
+      font-size: 20px;
       margin-bottom: 4px;
     }
 
-    .welcome-card p {
-      font-size: 0.9rem;
+    .welcome-banner p {
+      font-size: 13px;
       opacity: 0.9;
     }
 
     .id-pill {
-      background: rgba(255,255,255,0.2);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
       font-weight: 600;
     }
 
-    /* Grid Cards */
-    .grid-cards {
+    /* Stats Grid */
+    .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
     }
 
     .stat-card {
-      background: white;
+      background: var(--card-bg);
       padding: 18px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      cursor: pointer;
+      transition: transform 0.15s;
     }
 
-    .stat-card small {
-      color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 600;
+    .stat-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .stat-card span {
+      font-size: 12px;
+      color: var(--text-muted);
       display: block;
       margin-bottom: 6px;
     }
 
-    .stat-card h3 {
-      font-size: 1.4rem;
+    .stat-card strong {
+      font-size: 22px;
       color: var(--primary);
     }
 
-    /* Content Panel */
+    .stat-card strong.status-cleared {
+      color: #16a34a;
+    }
+
+    .stat-card strong.status-pending {
+      color: #ea580c;
+    }
+
+    /* Panels */
     .panel {
-      background: white;
-      border-radius: 12px;
+      background: var(--card-bg);
       padding: 20px;
+      border-radius: 12px;
       border: 1px solid var(--border);
+      margin-bottom: 16px;
     }
 
     .panel h3 {
+      font-size: 16px;
       margin-bottom: 14px;
-      font-size: 1.1rem;
     }
 
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 480px;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 12px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.9rem;
-    }
-
-    th {
-      background: #f8fafc;
-      color: #475569;
-    }
-
-    .tag {
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-
-    .tag-green { background: #dcfce7; color: #166534; }
-    .tag-amber { background: #fef3c7; color: #92400e; }
-
-    .notice-item {
+    .list-item {
       padding: 12px 0;
       border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
 
-    .notice-item:last-child { border-bottom: none; }
-    .notice-item span { font-size: 0.78rem; color: var(--muted); }
-    .notice-item p { font-weight: 500; margin-top: 3px; }
+    .list-item:last-child {
+      border-bottom: none;
+    }
 
-    footer {
-      text-align: center;
-      padding: 16px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      background: white;
+    .list-item small {
+      color: var(--text-muted);
+      font-size: 12px;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .download-btn {
+      background: #eff6ff;
+      color: #2563eb;
+      border: 1px solid #bfdbfe;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. LOGIN SCREEN -->
-  <div id="auth-screen">
-    <div class="auth-card">
+  <!-- LOGIN SCREEN -->
+  <section id="login-screen">
+    <div class="login-card">
       <div class="logo-badge">CP</div>
       <h1>CampusConnect Portal</h1>
-      <p class="sub">Sign in with your details to access your dashboard</p>
+      <p class="subtitle">Sign in with your academic credentials to access your dashboard</p>
 
-      <form id="login-form">
+      <form id="login-form" novalidate>
         <div class="form-group">
-          <label>Your Full Name</label>
-          <input type="text" id="inp-name" class="form-control" placeholder="Apna naam likhein" required />
+          <label for="student-name">Full Name</label>
+          <input type="text" id="student-name" placeholder="e.g. Richa Rawat" required />
+          <div class="error-msg" id="name-error">Please enter a valid name (letters only, min 3 characters).</div>
         </div>
 
         <div class="form-group">
-          <label>Student ID / Roll No.</label>
-          <input type="text" id="inp-id" class="form-control" placeholder="Koi bhi ID number daalein" required />
+          <label for="student-id">Student ID / Roll No.</label>
+          <input type="text" id="student-id" placeholder="e.g. 251347000009" required />
+          <div class="error-msg" id="id-error">Please enter a valid Student ID (min 4 characters).</div>
         </div>
 
         <div class="form-group">
-          <label>Course / Branch</label>
-          <select id="inp-course" class="form-control">
+          <label for="student-course">Course / Branch</label>
+          <select id="student-course">
             <option value="B.Sc. Computer Science">B.Sc. Computer Science</option>
-            <option value="BCA (Computer Applications)">BCA (Computer Applications)</option>
-            <option value="B.Tech CSE">B.Tech CSE</option>
-            <option value="B.Com / BBA">B.Com / BBA</option>
+            <option value="B.Tech Computer Science">B.Tech Computer Science</option>
+            <option value="BCA (Bachelor of Computer Applications)">BCA (Bachelor of Computer Applications)</option>
+            <option value="B.Sc. Information Technology">B.Sc. Information Technology</option>
           </select>
         </div>
 
-        <button type="submit" class="btn-primary">Enter Student Portal →</button>
+        <button type="submit" class="btn-primary">Enter Student Portal &rarr;</button>
       </form>
-      <p class="helper-note">Jo details aap upar bharoge, wahi dashboard par show hongi.</p>
+
+      <p class="footer-note">Authorized Student Access Only &bull; Academic Session 2026–27</p>
     </div>
-  </div>
+  </section>
 
-  <!-- 2. MAIN DASHBOARD -->
-  <div id="app-screen">
-    <header class="navbar">
-      <div class="nav-brand">🎓 CampusConnect</div>
-      <button class="logout-btn" onclick="logout()">Logout</button>
-    </header>
-
-    <div class="nav-tabs">
-      <button class="tab-btn active" onclick="showTab('overview', this)">Overview</button>
-      <button class="tab-btn" onclick="showTab('attendance', this)">Attendance</button>
-      <button class="tab-btn" onclick="showTab('notes', this)">Study Material</button>
-      <button class="tab-btn" onclick="showTab('notices', this)">Notices</button>
-    </div>
-
-    <main class="container">
-      <div class="welcome-card">
-        <div>
-          <h2 id="disp-name">Welcome, Student</h2>
-          <p id="disp-course">Course Name</p>
+  <!-- DASHBOARD SCREEN -->
+  <section id="dashboard-screen">
+    <header>
+      <div class="top-bar">
+        <div class="brand">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+          <span>CampusConnect</span>
         </div>
-        <div class="id-pill" id="disp-id">ID: 0000</div>
+        <div class="header-actions">
+          <button class="btn-sm" id="theme-toggle" title="Toggle Dark Mode">🌓 Theme</button>
+          <button class="btn-sm" id="logout-btn">Logout</button>
+        </div>
       </div>
 
-      <div id="tab-content"></div>
-    </main>
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="overview">Overview</button>
+        <button class="tab-btn" data-tab="attendance">Attendance</button>
+        <button class="tab-btn" data-tab="materials">Study Material</button>
+        <button class="tab-btn" data-tab="notices">Notices</button>
+      </nav>
+    </header>
 
-    <footer>
-      CampusConnect Student Portal • Academic Session 2026–27
-    </footer>
-  </div>
+    <main>
+      <div class="welcome-banner">
+        <div>
+          <h2 id="display-name">Welcome, Student</h2>
+          <p id="display-course">B.Sc. Computer Science</p>
+        </div>
+        <div class="id-pill" id="display-id">ID: 000000</div>
+      </div>
+
+      <!-- OVERVIEW TAB -->
+      <div id="tab-overview" class="tab-content active">
+        <div class="stats-grid">
+          <div class="stat-card" onclick="switchTab('attendance')">
+            <span>Overall Attendance</span>
+            <strong id="stat-attendance">84.5%</strong>
+          </div>
+          <div class="stat-card" onclick="switchTab('materials')">
+            <span>Current CGPA</span>
+            <strong id="stat-cgpa">8.60</strong>
+          </div>
+          <div class="stat-card">
+            <span>Fee Status</span>
+            <strong id="stat-fee" class="status-cleared">Cleared</strong>
+          </div>
+          <div class="stat-card" onclick="switchTab('materials')">
+            <span>Active Subjects</span>
+            <strong>5 Courses</strong>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Recent Announcements</h3>
+          <div class="list-item">
+            <div>
+              <small>01 Dec 2026</small>
+              <strong>Practical lab submissions are open till 12th December.</strong>
+            </div>
+          </div>
+          <div class="list-item">
+            <div>
+              <small>26 Nov 2026</small>
+              <strong>Mid-term internal assessment marks have been updated.</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ATTENDANCE TAB -->
+      <div id="tab-attendance" class="tab-content">
+        <div class="panel">
+          <h3>Subject-wise Attendance Breakdown</h3>
+          <div class="list-item">
+            <div><strong>Data Structures & Algorithms</strong><small>28 / 32 Lectures</small></div>
+            <strong>87.5%</strong>
+          </div>
+          <div class="list-item">
+            <div><strong>Web Technology (HTML/CSS/JS)</strong><small>26 / 30 Lectures</small></div>
+            <strong>86.6%</strong>
+          </div>
+          <div class="list-item">
+            <div><strong>Database Management System</strong><small>24 / 30 Lectures</small></div>
+            <strong>80.0%</strong>
+          </div>
+          <div class="list-item">
+            <div><strong>Python Programming Lab</strong><small>17 / 20 Labs</small></div>
+            <strong>85.0%</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDY MATERIAL TAB -->
+      <div id="tab-materials" class="tab-content">
+        <div class="panel">
+          <h3>Course Notes & Lab Manuals</h3>
+          <div class="list-item">
+            <div><strong>Data Structures Lab Practical File</strong><small>PDF &bull; 2.4 MB</small></div>
+            <button class="download-btn" onclick="downloadNote('Data_Structures_Lab.pdf')">Download</button>
+          </div>
+          <div class="list-item">
+            <div><strong>Web Technology Complete Notes</strong><small>PDF &bull; 4.1 MB</small></div>
+            <button class="download-btn" onclick="downloadNote('Web_Technology_Notes.pdf')">Download</button>
+          </div>
+          <div class="list-item">
+            <div><strong>Python Console Project Guidelines</strong><small>PDF &bull; 1.2 MB</small></div>
+            <button class="download-btn" onclick="downloadNote('Python_Guidelines.pdf')">Download</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTICES TAB -->
+      <div id="tab-notices" class="tab-content">
+        <div class="panel">
+          <h3>Official College Notices</h3>
+          <div class="list-item">
+            <div>
+              <small>01 Dec 2026 &bull; Examination Cell</small>
+              <strong>End-Semester Practical Exam Schedule Released</strong>
+            </div>
+            <button class="download-btn" onclick="downloadNote('Exam_Schedule_2026.pdf')">View</button>
+          </div>
+          <div class="list-item">
+            <div>
+              <small>20 Nov 2026 &bull; Scholarship Desk</small>
+              <strong>NSP Scholarship Document Verification Notice</strong>
+            </div>
+            <button class="download-btn" onclick="downloadNote('NSP_Notice.pdf')">View</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
 
   <script>
-    let user = { name: "", id: "", course: "" };
+    const loginScreen = document.getElementById('login-screen');
+    const dashboardScreen = document.getElementById('dashboard-screen');
+    const loginForm = document.getElementById('login-form');
 
-    document.getElementById("login-form").addEventListener("submit", function (e) {
-      e.preventDefault();
-      user.name = document.getElementById("inp-name").value.trim();
-      user.id = document.getElementById("inp-id").value.trim();
-      user.course = document.getElementById("inp-course").value;
-
-      document.getElementById("disp-name").innerText = "Welcome, " + user.name;
-      document.getElementById("disp-course").innerText = user.course;
-      document.getElementById("disp-id").innerText = "ID: " + user.id;
-
-      document.getElementById("auth-screen").style.display = "none";
-      document.getElementById("app-screen").style.display = "flex";
-      showTab("overview", document.querySelector(".tab-btn"));
-    });
-
-    function logout() {
-      document.getElementById("app-screen").style.display = "none";
-      document.getElementById("auth-screen").style.display = "flex";
-      document.getElementById("login-form").reset();
+    // Generate consistent pseudo-random stats based on Student ID
+    function getStudentMetrics(id) {
+      let hash = 0;
+      for (let i = 0; i < id.length; i++) {
+        hash = id.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      const absHash = Math.abs(hash);
+      const attendance = (76 + (absHash % 20) + ((absHash % 10) / 10)).toFixed(1) + '%';
+      const cgpa = (7.4 + ((absHash % 22) / 10)).toFixed(2);
+      const feeCleared = absHash % 4 !== 0; // 75% chance Cleared
+      return { attendance, cgpa, feeCleared };
     }
 
-    function showTab(tab, btn) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
+    function renderDashboard(user) {
+      document.getElementById('display-name').textContent = `Welcome, ${user.name}`;
+      document.getElementById('display-course').textContent = user.course;
+      document.getElementById('display-id').textContent = `ID: ${user.id}`;
 
-      const content = document.getElementById("tab-content");
+      const metrics = getStudentMetrics(user.id);
+      document.getElementById('stat-attendance').textContent = metrics.attendance;
+      document.getElementById('stat-cgpa').textContent = metrics.cgpa;
 
-      if (tab === "overview") {
-        content.innerHTML = `
-          <div class="grid-cards">
-            <div class="stat-card"><small>Overall Attendance</small><h3>84.5%</h3></div>
-            <div class="stat-card"><small>Current CGPA</small><h3>8.60</h3></div>
-            <div class="stat-card"><small>Fee Status</small><h3 style="color:#16a34a;">Cleared</h3></div>
-            <div class="stat-card"><small>Active Subjects</small><h3>5 Courses</h3></div>
-          </div>
-          <div class="panel">
-            <h3>Recent Announcements</h3>
-            <div class="notice-item"><span>01 Dec 2026</span><p>Practical lab submissions are open till 12th December.</p></div>
-            <div class="notice-item"><span>26 Nov 2026</span><p>Mid-term internal assessment marks have been updated.</p></div>
-          </div>
-        `;
-      } else if (tab === "attendance") {
-        content.innerHTML = `
-          <div class="panel">
-            <h3>Subject-wise Attendance</h3>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Subject</th><th>Classes Held</th><th>Attended</th><th>Status</th></tr></thead>
-                <tbody>
-                  <tr><td>Data Structures</td><td>40</td><td>35</td><td><span class="tag tag-green">87.5%</span></td></tr>
-                  <tr><td>Web Technology</td><td>36</td><td>31</td><td><span class="tag tag-green">86.1%</span></td></tr>
-                  <tr><td>Database Systems</td><td>38</td><td>28</td><td><span class="tag tag-amber">73.6%</span></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `;
-      } else if (tab === "notes") {
-        content.innerHTML = `
-          <div class="panel">
-            <h3>Available Study Notes</h3>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Topic</th><th>Format</th><th>Action</th></tr></thead>
-                <tbody>
-                  <tr><td>C Programming & Data Structures Lab Manual</td><td>PDF</td><td><button class="btn-primary" style="padding:6px 12px;font-size:0.8rem;" onclick="alert('Sample file ready!')">Download</button></td></tr>
-                  <tr><td>HTML, CSS & JavaScript Complete Guide</td><td>PDF</td><td><button class="btn-primary" style="padding:6px 12px;font-size:0.8rem;" onclick="alert('Sample file ready!')">Download</button></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `;
-      } else if (tab === "notices") {
-        content.innerHTML = `
-          <div class="panel">
-            <h3>Campus Notice Board</h3>
-            <div class="notice-item"><span>01 Dec 2026</span><p>Winter vacation schedule and exam dates released.</p></div>
-            <div class="notice-item"><span>20 Nov 2026</span><p>Library book renewal window open for all semester students.</p></div>
-          </div>
-        `;
+      const feeEl = document.getElementById('stat-fee');
+      if (metrics.feeCleared) {
+        feeEl.textContent = 'Cleared';
+        feeEl.className = 'status-cleared';
+      } else {
+        feeEl.textContent = 'Pending';
+        feeEl.className = 'status-pending';
       }
+
+      loginScreen.style.display = 'none';
+      dashboardScreen.style.display = 'block';
+    }
+
+    // Check existing session on load
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedUser = localStorage.getItem('campusConnectUser');
+      if (savedUser) {
+        renderDashboard(JSON.parse(savedUser));
+      }
+    });
+
+    // Form Submit & Validation
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('student-name').value.trim();
+      const idInput = document.getElementById('student-id').value.trim();
+      const courseInput = document.getElementById('student-course').value;
+
+      const nameError = document.getElementById('name-error');
+      const idError = document.getElementById('id-error');
+
+      // Validate Name (Letters & spaces only, at least 3 chars)
+      const isNameValid = /^[a-zA-Z\s]{3,}$/.test(nameInput);
+      // Validate ID (Alphanumeric, at least 4 chars)
+      const isIdValid = /^[a-zA-Z0-9-]{4,}$/.test(idInput);
+
+      nameError.style.display = isNameValid ? 'none' : 'block';
+      idError.style.display = isIdValid ? 'none' : 'block';
+
+      if (isNameValid && isIdValid) {
+        const userData = { name: nameInput, id: idInput, course: courseInput };
+        localStorage.setItem('campusConnectUser', JSON.stringify(userData));
+        renderDashboard(userData);
+      }
+    });
+
+    // Logout
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      localStorage.removeItem('campusConnectUser');
+      dashboardScreen.style.display = 'none';
+      loginScreen.style.display = 'flex';
+      loginForm.reset();
+    });
+
+    // Tab Switching
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.toggle('active', content.id === `tab-${tabName}`);
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Dark Mode Toggle
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+    });
+
+    // Dummy Download Trigger
+    function downloadNote(fileName) {
+      alert(`Downloading ${fileName}...`);
     }
   </script>
 </body>
