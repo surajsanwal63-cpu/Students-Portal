@@ -65,17 +65,15 @@
     .btn-primary { width: 100%; background: #2563eb; color: #fff; border: none; padding: 11px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 6px; }
     .btn-primary:hover { background: #1d4ed8; }
 
-    #dashboard-screen { display: none; min-height: 100vh; position: relative; z-index: 10; }
-    header { background: var(--header-bg); color: #fff; padding: 12px 20px; position: relative; z-index: 20; }
+    #dashboard-screen { display: none; min-height: 100vh; }
+    header { background: var(--header-bg); color: #fff; padding: 12px 20px; }
     .top-bar { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-    .btn-sm { background: rgba(255,255,255,0.25); color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; position: relative; z-index: 30; }
-    .btn-sm:hover { background: rgba(255,255,255,0.4); }
-    
-    nav.tabs { max-width: 900px; margin: 10px auto 0; display: flex; gap: 6px; overflow-x: auto; position: relative; z-index: 20; }
+    .btn-sm { background: rgba(255,255,255,0.2); color: #fff; border: none; padding: 6px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; }
+    nav.tabs { max-width: 900px; margin: 10px auto 0; display: flex; gap: 6px; overflow-x: auto; }
     .tab-btn { background: transparent; color: #cbd5e1; border: none; padding: 6px 12px; border-radius: 6px; font-size: 13px; cursor: pointer; white-space: nowrap; }
     .tab-btn.active { background: #2563eb; color: #fff; }
 
-    main { max-width: 900px; margin: 20px auto; padding: 0 15px 40px; position: relative; z-index: 5; }
+    main { max-width: 900px; margin: 20px auto; padding: 0 15px 40px; }
     .banner { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; padding: 18px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
     .panel { background: #fff; padding: 18px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 14px; }
     .panel h3 { font-size: 15px; margin-bottom: 12px; }
@@ -146,7 +144,7 @@
     <header>
       <div class="top-bar">
         <strong>🎓 CampusConnect</strong>
-        <button class="btn-sm" id="logout-btn" type="button">Logout</button>
+        <button class="btn-sm" id="logout-btn">Logout</button>
       </div>
       <nav class="tabs">
         <button class="tab-btn active" data-tab="overview">Overview</button>
@@ -265,14 +263,14 @@
     };
 
     function getDB() {
-      let d = localStorage.getItem('cc_db_v6');
+      let d = localStorage.getItem('cc_db_v5');
       if (!d) {
-        localStorage.setItem('cc_db_v6', JSON.stringify(defaultDB));
+        localStorage.setItem('cc_db_v5', JSON.stringify(defaultDB));
         return defaultDB;
       }
       return JSON.parse(d);
     }
-    function saveDB(db) { localStorage.setItem('cc_db_v6', JSON.stringify(db)); }
+    function saveDB(db) { localStorage.setItem('cc_db_v5', JSON.stringify(db)); }
 
     function switchRole(role) {
       document.getElementById('btn-st').classList.toggle('active', role === 'student');
@@ -283,7 +281,8 @@
 
     function resetApp() {
       if(confirm("Reset database?")) {
-        localStorage.clear();
+        localStorage.removeItem('cc_db_v5');
+        localStorage.removeItem('cc_session');
         location.reload();
       }
     }
@@ -446,4 +445,9 @@
     // Laptop PDF Upload Handler
     document.getElementById('admin-add-pdf').addEventListener('submit', (e) => {
       e.preventDefault();
-      const fileInput = document.
+      const fileInput = document.getElementById('pdf-file');
+      const title = document.getElementById('pdf-title').value.trim();
+
+      if(fileInput.files.length > 0) {
+        const file = fileInput.files[0];
+        const reader = new FileReader();
