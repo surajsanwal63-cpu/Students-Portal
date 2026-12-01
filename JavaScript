@@ -1,3 +1,34 @@
 function login() {
 alert("Welcome to Institute of Technology, Gopeshwar Students Portal!");
 }
+// Laptop se PDF upload karke save karne ka code
+    document.getElementById('admin-add-pdf').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fileInput = document.getElementById('pdf-file');
+      const title = document.getElementById('pdf-title').value.trim();
+
+      if(fileInput.files.length > 0) {
+        const file = fileInput.files[0];
+        const reader = new FileReader();
+        
+        reader.onload = function(event) {
+          const base64PDF = event.target.result;
+          const db = getDB();
+          
+          db.materials.unshift({
+            id: Date.now(),
+            title: title,
+            isUploadedFile: true,
+            fileData: base64PDF,
+            fileName: file.name
+          });
+          
+          saveDB(db);
+          renderUI(true);
+          e.target.reset();
+          alert("✅ PDF successfully uploaded from laptop!");
+        };
+        
+        reader.readAsDataURL(file);
+      }
+    });
