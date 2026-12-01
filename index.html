@@ -104,7 +104,7 @@
       </form>
 
       <div style="margin-top:14px; border-top:1px solid #e2e8f0; padding-top:10px;">
-        <button type="button" onclick="resetApp()" style="background:none; border:none; color:#dc2626; font-size:11px; font-weight:600; cursor:pointer;">🔄 Reset Portal Cache (Fix Glitches)</button>
+        <button type="button" onclick="resetApp()" style="background:none; border:none; color:#dc2626; font-size:11px; font-weight:600; cursor:pointer;">🔄 Reset Portal Cache</button>
       </div>
     </div>
   </section>
@@ -219,8 +219,20 @@
   </section>
 
   <script>
-    const dbKey = "cc_clean_db_v10";
-    const sessionKey = "cc_clean_session_v10";
+    const dbKey = "cc_ultra_v13";
+    const sessionKey = "cc_session_v13";
+
+    // Auto-clean old corrupted localStorage keys on startup
+    (function() {
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          let k = localStorage.key(i);
+          if (k && k.startsWith("cc_") && k !== dbKey && k !== sessionKey) {
+            localStorage.removeItem(k);
+          }
+        }
+      } catch(e) {}
+    })();
 
     const defaultDB = {
       students: {
@@ -236,14 +248,20 @@
     };
 
     function getDB() {
-      let d = localStorage.getItem(dbKey);
-      if (!d) {
-        localStorage.setItem(dbKey, JSON.stringify(defaultDB));
+      try {
+        let d = localStorage.getItem(dbKey);
+        if (!d) {
+          localStorage.setItem(dbKey, JSON.stringify(defaultDB));
+          return defaultDB;
+        }
+        return JSON.parse(d);
+      } catch (e) {
         return defaultDB;
       }
-      return JSON.parse(d);
     }
-    function saveDB(db) { localStorage.setItem(dbKey, JSON.stringify(db)); }
+    function saveDB(db) { 
+      try { localStorage.setItem(dbKey, JSON.stringify(db)); } catch(e){} 
+    }
 
     function switchRole(role) {
       document.getElementById('btn-st').classList.toggle('active', role === 'student');
@@ -291,25 +309,26 @@
       const db = getDB();
       document.getElementById('wa-btn').style.display = isAdmin ? 'none' : 'inline-block';
 
-      // Notices
       let nHtml = "";
-      db.notices.forEach(n => {
-        let del = isAdmin ? `<button class="delete-btn" onclick="delNotice(${n.id})">Delete</button>` : '';
-        nHtml += `<div class="list-item"><div><small>${n.date}</small><strong>${n.title}</strong></div><div style="display:flex;gap:4px;"><button class="download-btn" onclick="downloadPDF('${n.title}', '${n.desc}')">PDF</button>${del}</div></div>`;
-      });
+      if(db.notices) {
+        db.notices.forEach(n => {
+          let del = isAdmin ? `<button class="delete-btn" onclick="delNotice(${n.id})">Delete</button>` : '';
+          nHtml += `<div class="list-item"><div><small>${n.date}</small><strong>${n.title}</strong></div><div style="display:flex;gap:4px;"><button class="download-btn" onclick="downloadPDF('${n.title}', '${n.desc}')">PDF</button>${del}</div></div>`;
+        });
+      }
       document.getElementById('home-notices').innerHTML = nHtml || "No notices.";
       document.getElementById('all-notices').innerHTML = nHtml || "No notices.";
 
-      // Materials
       let mHtml = "";
-      db.materials.forEach(m => {
-        let del = isAdmin ? `<button class="delete-btn" onclick="delMat(${m.id})">Delete</button>` : '';
-        mHtml += `<div class="list-item"><div><strong>${m.title}</strong></div><div style="display:flex;gap:4px;"><button class="download-btn" onclick="downloadPDF('${m.title}', '${m.content}')">PDF</button>${del}</div></div>`;
-      });
+      if(db.materials) {
+        db.materials.forEach(m => {
+          let del = isAdmin ? `<button class="delete-btn" onclick="delMat(${m.id})">Delete</button>` : '';
+          mHtml += `<div class="list-item"><div><strong>${m.title}</strong></div><div style="display:flex;gap:4px;"><button class="download-btn" onclick="downloadPDF('${m.title}', '${m.content}')">PDF</button>${del}</div></div>`;
+        });
+      }
       document.getElementById('mat-list').innerHTML = mHtml || "No materials.";
 
-      // Admin Students List
-      if(isAdmin) {
+      if(isAdmin && db.students) {
         let sHtml = "";
         Object.keys(db.students).forEach(id => {
           let st = db.students[id];
@@ -333,6 +352,7 @@
         switchTab('admin');
       } else {
         document.getElementById('nav-admin').style.display = 'none';
+        if(!db.students) db.students = {};
         let stu = db.students[session.id];
         if(!stu) {
           stu = { name: session.name, course: session.course, attendance: "84%", cgpa: "8.5", fee: "Cleared" };
@@ -350,7 +370,6 @@
       }
     }
 
-    // Student Login
     document.getElementById('form-student').addEventListener('submit', (e) => {
       e.preventDefault();
       const session = {
@@ -363,7 +382,6 @@
       startApp(session);
     });
 
-    // Admin Login (surajsanwal / 6398655543)
     document.getElementById('form-admin').addEventListener('submit', (e) => {
       e.preventDefault();
       const idInput = document.getElementById('a-id').value.trim();
@@ -378,11 +396,11 @@
       }
     });
 
-    // Admin Actions
     document.getElementById('admin-add-stu').addEventListener('submit', (e) => {
       e.preventDefault();
       const db = getDB();
       const id = document.getElementById('ast-id').value.trim();
+      if(!db.students) db.students = {};
       db.students[id] = {
         name: document.getElementById('ast-name').value.trim(),
         course: "B.Sc. Computer Science",
@@ -399,6 +417,7 @@
     document.getElementById('admin-add-mat').addEventListener('submit', (e) => {
       e.preventDefault();
       const db = getDB();
+      if(!db.materials) db.materials = [];
       db.materials.unshift({
         id: Date.now(),
         title: document.getElementById('m-title').value.trim(),
@@ -413,25 +432,7 @@
     document.getElementById('admin-add-notice').addEventListener('submit', (e) => {
       e.preventDefault();
       const db = getDB();
+      if(!db.notices) db.notices = [];
       db.notices.unshift({
         id: Date.now(),
-        date: new Date().toLocaleDateString(),
-        title: document.getElementById('an-title').value.trim(),
-        desc: document.getElementById('an-desc').value.trim()
-      });
-      saveDB(db);
-      renderUI(true);
-      e.target.reset();
-      alert("✅ Notice posted!");
-    });
-
-    function delNotice(id) {
-      let db = getDB();
-      db.notices = db.notices.filter(n => n.id !== id);
-      saveDB(db);
-      renderUI(true);
-    }
-    function delMat(id) {
-      let db = getDB();
-      db.materials = db.materials.filter(m => m.id !== id);
-      save
+        date: ne
