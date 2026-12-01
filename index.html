@@ -3,160 +3,344 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CampusConnect Portal</title>
+  <title>CampusConnect - College Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
-    body { background: #0f172a; color: #fff; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 15px; }
-    .card { background: #1e293b; padding: 25px; border-radius: 12px; width: 100%; max-width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
-    h2 { text-align: center; margin-bottom: 15px; color: #38bdf8; font-size: 20px; }
-    .group { margin-bottom: 12px; }
-    label { display: block; font-size: 12px; margin-bottom: 4px; color: #cbd5e1; font-weight: bold; }
-    input, select, textarea { width: 100%; padding: 9px; border: 1px solid #475569; border-radius: 6px; background: #0f172a; color: #fff; font-size: 13px; outline: none; }
-    button { width: 100%; padding: 10px; background: #2563eb; color: #fff; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 8px; font-size: 14px; }
-    button:hover { background: #1d4ed8; }
-    .toggle-btn { background: #475569; margin-bottom: 15px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: #f8fafc; color: #1e293b; min-height: 100vh; }
+
+    /* Login Screen Design */
+    #login-section {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a, #2563eb);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .login-box {
+      background: #ffffff; width: 100%; max-width: 420px;
+      padding: 35px; border-radius: 20px; box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+    }
+    .logo-badge {
+      width: 50px; height: 50px; background: linear-gradient(135deg, #2563eb, #1e3a8a);
+      color: #fff; font-weight: 800; font-size: 20px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 15px;
+      box-shadow: 0 8px 16px rgba(37,99,235,0.3);
+    }
+    .login-box h2 { color: #0f172a; margin-bottom: 6px; font-size: 24px; font-weight: 800; }
+    .login-box p { color: #64748b; font-size: 13px; margin-bottom: 25px; }
+
+    .tab-toggle { display: flex; background: #f1f5f9; padding: 5px; border-radius: 12px; margin-bottom: 20px; }
+    .tab-btn {
+      flex: 1; padding: 10px; border: none; background: transparent;
+      font-weight: 700; font-size: 13px; color: #64748b; border-radius: 9px; cursor: pointer; transition: 0.3s;
+    }
+    .tab-btn.active { background: #ffffff; color: #2563eb; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+
+    .form-group { margin-bottom: 16px; text-align: left; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 11px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; outline: none; background: #fff; transition: 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+
+    .btn-submit {
+      width: 100%; padding: 13px; background: #2563eb; color: #fff;
+      border: none; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; margin-top: 6px;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.3); transition: 0.2s;
+    }
+    .btn-submit:hover { background: #1d4ed8; }
+
+    /* Dashboard Design */
+    #dashboard-section { display: none; min-height: 100vh; background: #f8fafc; }
+    header { background: #0f172a; color: #fff; padding: 16px 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .top-bar { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
     
-    #dashboard { display: none; }
-    .banner { background: #334155; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
-    .panel { background: #1e293b; border: 1px solid #475569; padding: 12px; border-radius: 8px; margin-bottom: 10px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
-    .btn-sm { width: auto; padding: 6px 12px; font-size: 12px; margin: 0; }
+    nav.tabs { max-width: 1000px; margin: 15px auto 0; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 5px; }
+    .nav-tab-btn { background: rgba(255,255,255,0.08); color: #cbd5e1; border: none; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: 0.2s; }
+    .nav-tab-btn.active { background: #2563eb; color: #fff; }
+
+    main { max-width: 1000px; margin: 25px auto; padding: 0 20px 50px; }
+    .banner {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff;
+      padding: 24px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(37,99,235,0.2);
+    }
+
+    .panel { background: #fff; padding: 22px; border-radius: 16px; border: 1px solid #e2e8f0; margin-bottom: 18px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+    .panel h3 { font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+
+    .item-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; gap: 12px; }
+    .item-row:last-child { border-bottom: none; }
+
+    .action-btn { background: #2563eb; color: #fff; border: none; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: 0.2s; }
+    .action-btn:hover { background: #1d4ed8; }
+    .del-btn { background: #fee2e2; color: #dc2626; border: none; padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .del-btn:hover { background: #fecaca; }
+    
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
   </style>
 </head>
 <body>
 
-  <!-- LOGIN BOX -->
-  <div class="card" id="login-box">
-    <h2>CampusConnect Portal</h2>
-    <button class="toggle-btn" id="mode-btn" onclick="toggleMode()">Switch to Admin Login</button>
-
-    <!-- Student Form -->
-    <div id="form-student">
-      <div class="group"><label>Full Name</label><input type="text" id="s-name" placeholder="Enter name"></div>
-      <div class="group"><label>Roll Number</label><input type="text" id="s-roll" placeholder="Enter roll no"></div>
-      <div class="group">
-        <label>Course</label>
-        <select id="s-course">
-          <option value="B.Sc. Computer Science">B.Sc. Computer Science</option>
-          <option value="BCA">BCA</option>
-        </select>
+  <!-- LOGIN SECTION -->
+  <div id="login-section">
+    <div class="login-box">
+      <div class="logo-badge">CC</div>
+      <h2>CampusConnect</h2>
+      <p>Next-Gen College Portal & Management</p>
+      
+      <div class="tab-toggle">
+        <button class="tab-btn active" id="btn-st-tab" onclick="switchLoginRole('student')">Student Login</button>
+        <button class="tab-btn" id="btn-ad-tab" onclick="switchLoginRole('admin')">Admin Login</button>
       </div>
-      <button onclick="loginStudent()">Login as Student</button>
-    </div>
 
-    <!-- Admin Form -->
-    <div id="form-admin" style="display:none;">
-      <div class="group"><label>Admin ID</label><input type="text" id="a-id" value="surajsanwal"></div>
-      <div class="group"><label>Password</label><input type="password" id="a-pass" value="6398655543"></div>
-      <button onclick="loginAdmin()">Login as Admin</button>
+      <!-- Student Form -->
+      <form id="student-form" onsubmit="handleStudentLogin(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="st-name" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label>Roll Number / ID</label>
+          <input type="text" id="st-id" placeholder="Enter roll number" required>
+        </div>
+        <div class="form-group">
+          <label>Course / Program</label>
+          <select id="st-course">
+            <option value="B.Sc. Computer Science">B.Sc. Computer Science</option>
+            <option value="BCA">BCA (Computer Applications)</option>
+            <option value="B.Tech Computer Science">B.Tech Computer Science</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-submit">Login to Dashboard</button>
+      </form>
+
+      <!-- Admin Form -->
+      <form id="admin-form" style="display:none;" onsubmit="handleAdminLogin(event)">
+        <div class="form-group">
+          <label>Admin ID</label>
+          <input type="text" id="ad-id" value="surajsanwal" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="ad-pass" value="6398655543" required>
+        </div>
+        <button type="submit" class="btn-submit">Login as Admin</button>
+      </form>
     </div>
   </div>
 
-  <!-- DASHBOARD BOX -->
-  <div class="card" id="dashboard" style="max-width: 600px;">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-      <h2 id="dash-title" style="margin:0; text-align:left;">Dashboard</h2>
-      <button class="btn-sm" style="background:#dc2626;" onclick="logout()">Logout</button>
-    </div>
-
-    <div class="banner">
-      <h3 id="user-info" style="font-size: 16px; margin-bottom: 4px;">Welcome</h3>
-      <p id="user-sub" style="font-size: 12px; color: #94a3b8;"></p>
-    </div>
-
-    <!-- Student Actions -->
-    <div id="student-actions" style="margin-bottom: 15px;">
-      <button style="background: #16a34a; margin-bottom: 10px;" onclick="sendWhatsApp()">💬 Send Details to WhatsApp</button>
-    </div>
-
-    <h3 style="font-size: 14px; margin-bottom: 8px; color: #38bdf8;">Notices & Study Materials (PDF)</h3>
-    <div id="content-list">
-      <div class="panel">
-        <div><strong>Data Structures Notes</strong><br><small style="color:#94a3b8">Stack & Queue concepts</small></div>
-        <button class="btn-sm" onclick="downloadPDF('Data Structures Notes', 'Stack, Queue, and Linked List complete guide.')">Download PDF</button>
+  <!-- DASHBOARD SECTION -->
+  <div id="dashboard-section">
+    <header>
+      <div class="top-bar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div style="width:32px; height:32px; background:#2563eb; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px;">CC</div>
+          <strong style="font-size:18px; letter-spacing:0.5px;">CampusConnect Portal</strong>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <button id="wa-share-btn" class="nav-tab-btn" style="background: #16a34a; display:none;" onclick="sendWhatsApp()">💬 Send to WhatsApp</button>
+          <button class="nav-tab-btn" style="background: #dc2626;" onclick="logout()">Logout</button>
+        </div>
       </div>
-      <div class="panel">
-        <div><strong>Lab Practical Guidelines</strong><br><small style="color:#94a3b8">Submit before due date</small></div>
-        <button class="btn-sm" onclick="downloadPDF('Lab Guidelines', 'Submit all programs on time.')">Download PDF</button>
+      <nav class="tabs" id="dash-nav">
+        <button class="nav-tab-btn active" data-tab="overview" onclick="switchDashTab('overview')">📊 Overview</button>
+        <button class="nav-tab-btn" data-tab="materials" onclick="switchDashTab('materials')">📚 Study Notes & PDF</button>
+        <button class="nav-tab-btn" data-tab="notices" onclick="switchDashTab('notices')">📢 Notices</button>
+        <button class="nav-tab-btn" id="nav-admin-btn" data-tab="admin" style="display:none; background:#2563eb;" onclick="switchDashTab('admin')">⚙️ Admin Control Panel</button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="banner">
+        <div>
+          <h3 id="dash-title" style="font-size:22px; font-weight:800; margin-bottom:4px;">Welcome</h3>
+          <p id="dash-subtitle" style="font-size:13px; opacity:0.9; font-weight:500;">Course</p>
+        </div>
+        <div id="dash-badge" style="background:rgba(255,255,255,0.2); padding:6px 14px; border-radius:20px; font-size:13px; font-weight:700; backdrop-filter:blur(5px);">ID</div>
       </div>
-    </div>
+
+      <!-- OVERVIEW TAB -->
+      <div id="tab-overview" class="tab-content active">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 20px;" id="stats-grid">
+          <div class="panel" style="text-align:center; margin:0; background:linear-gradient(135deg, #eff6ff, #dbeafe);">
+            <span style="font-size: 12px; color: #1e40af; font-weight:700;">Attendance</span>
+            <h3 id="v-att" style="color: #2563eb; margin-top:6px; font-size:24px; font-weight:800;">88%</h3>
+          </div>
+          <div class="panel" style="text-align:center; margin:0; background:linear-gradient(135deg, #f0fdf4, #dcfce7);">
+            <span style="font-size: 12px; color: #166534; font-weight:700;">CGPA Score</span>
+            <h3 id="v-cgpa" style="color: #16a34a; margin-top:6px; font-size:24px; font-weight:800;">8.8</h3>
+          </div>
+          <div class="panel" style="text-align:center; margin:0; background:linear-gradient(135deg, #fdf4ff, #fae8ff);">
+            <span style="font-size: 12px; color: #86198f; font-weight:700;">Fee Status</span>
+            <h3 id="v-fee" style="color: #9333ea; margin-top:6px; font-size:20px; font-weight:800;">Cleared</h3>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>📢 Latest Campus Announcements</h3>
+          <div id="home-notices"></div>
+        </div>
+      </div>
+
+      <!-- MATERIALS TAB -->
+      <div id="tab-materials" class="tab-content">
+        <div class="panel">
+          <h3>📚 Academic Notes & Lecture PDFs</h3>
+          <div id="material-list"></div>
+        </div>
+      </div>
+
+      <!-- NOTICES TAB -->
+      <div id="tab-notices" class="tab-content">
+        <div class="panel">
+          <h3>📌 Official Notice Board</h3>
+          <div id="all-notices"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN PANEL TAB -->
+      <div id="tab-admin" class="tab-content">
+        <div style="display:grid; grid-template-columns: 1fr; gap:20px;">
+          
+          <!-- Add/Edit Student Data -->
+          <div class="panel" style="border-left: 4px solid #2563eb;">
+            <h3>👨‍🎓 Add or Edit Student Record (Class Data Setup)</h3>
+            <p style="font-size:12px; color:#64748b; margin-bottom:15px;">यहाँ से तू अपनी क्लास के किसी भी स्टूडेंट का डेटा (नाम, रोल नंबर, अटेंडेंस, CGPA) अपने हिसाब से सेट कर सकता है!</p>
+            <form onsubmit="addStudentRecord(event)">
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                <div class="form-group"><label>Roll Number / ID</label><input type="text" id="ast-id" placeholder="e.g. 251347000009" required></div>
+                <div class="form-group"><label>Full Name</label><input type="text" id="ast-name" placeholder="Student Name" required></div>
+              </div>
+              <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:12px;">
+                <div class="form-group"><label>Attendance</label><input type="text" id="ast-att" placeholder="e.g. 92%" required></div>
+                <div class="form-group"><label>CGPA</label><input type="text" id="ast-cgpa" placeholder="e.g. 9.1" required></div>
+                <div class="form-group">
+                  <label>Fee Status</label>
+                  <select id="ast-fee"><option value="Cleared">Cleared</option><option value="Pending">Pending</option></select>
+                </div>
+              </div>
+              <button type="submit" class="btn-submit">Save Student Record to Database</button>
+            </form>
+          </div>
+
+          <!-- Registered Students Directory -->
+          <div class="panel">
+            <h3>📋 Class Students Directory (Manage Records)</h3>
+            <div id="admin-student-list" style="max-height:250px; overflow-y:auto;"></div>
+          </div>
+
+          <!-- Add PDF Notes -->
+          <div class="panel">
+            <h3>📄 Publish Study Notes / PDF</h3>
+            <form onsubmit="addMaterialRecord(event)">
+              <div class="form-group"><label>Title</label><input type="text" id="m-title" placeholder="Notes Title (e.g. Data Structures Unit 1)" required></div>
+              <div class="form-group"><label>Content / Notes Text</label><textarea id="m-desc" rows="3" placeholder="Write or paste detailed notes content here..." required></textarea></div>
+              <button type="submit" class="btn-submit">Publish PDF Material</button>
+            </form>
+          </div>
+
+          <!-- Publish Notice -->
+          <div class="panel">
+            <h3>📢 Publish Notice</h3>
+            <form onsubmit="addNoticeRecord(event)">
+              <div class="form-group"><label>Notice Title</label><input type="text" id="an-title" placeholder="Notice Title" required></div>
+              <div class="form-group"><label>Notice Details</label><textarea id="an-desc" rows="2" placeholder="Write notice details..." required></textarea></div>
+              <button type="submit" class="btn-submit">Post Notice</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </main>
   </div>
 
   <script>
-    let isAdminMode = false;
-    let loggedUser = null;
+    const dbKey = "campus_master_db_v25";
+    const sessionKey = "campus_session_v25";
 
-    function toggleMode() {
-      isAdminMode = !isAdminMode;
-      document.getElementById('form-student').style.display = isAdminMode ? 'none' : 'block';
-      document.getElementById('form-admin').style.display = isAdminMode ? 'block' : 'none';
-      document.getElementById('mode-btn').textContent = isAdminMode ? 'Switch to Student Login' : 'Switch to Admin Login';
+    const defaultDB = {
+      students: {
+        "251347000009": { name: "Richa", course: "B.Sc. Computer Science", attendance: "92.5%", cgpa: "9.20", fee: "Cleared" },
+        "251347000010": { name: "Aman Singh", course: "B.Sc. Computer Science", attendance: "85.0%", cgpa: "8.50", fee: "Cleared" },
+        "251347000011": { name: "Priya Rawat", course: "B.Sc. Computer Science", attendance: "89.0%", cgpa: "8.90", fee: "Cleared" }
+      },
+      notices: [
+        { id: 1, date: "02 Dec 2026", title: "Practical Lab Exam Schedule Announced", desc: "All B.Sc. Semester VI students must submit their lab files before December 12." }
+      ],
+      materials: [
+        { id: 1, title: "Data Structures Complete Lab Manual", content: "Stack, Queue, Singly Linked List, Binary Tree C implementation notes." },
+        { id: 2, title: "Web Technology Guide", content: "HTML5 semantic tags, CSS Flexbox/Grid, JavaScript ES6 features." }
+      ]
+    };
+
+    function getDB() {
+      try {
+        let d = localStorage.getItem(dbKey);
+        if(!d) {
+          localStorage.setItem(dbKey, JSON.stringify(defaultDB));
+          return defaultDB;
+        }
+        return JSON.parse(d);
+      } catch(e) {
+        return defaultDB;
+      }
     }
 
-    function loginStudent() {
-      let name = document.getElementById('s-name').value.trim();
-      let roll = document.getElementById('s-roll').value.trim();
-      let course = document.getElementById('s-course').value;
-      if(!name || !roll) { alert("Please fill all fields!"); return; }
-
-      loggedUser = { role: 'student', name, roll, course };
-      document.getElementById('login-box').style.display = 'none';
-      document.getElementById('dashboard').style.display = 'block';
-      document.getElementById('dash-title').textContent = "Student Portal";
-      document.getElementById('user-info').textContent = "Welcome, " + name;
-      document.getElementById('user-sub').textContent = "Course: " + course + " | Roll No: " + roll;
-      document.getElementById('student-actions').style.display = 'block';
+    function saveDB(db) {
+      try { localStorage.setItem(dbKey, JSON.stringify(db)); } catch(e){}
     }
 
-    function loginAdmin() {
-      let id = document.getElementById('a-id').value.trim();
-      let pass = document.getElementById('a-pass').value.trim();
+    function switchLoginRole(role) {
+      if(role === 'student') {
+        document.getElementById('student-form').style.display = 'block';
+        document.getElementById('admin-form').style.display = 'none';
+        document.getElementById('btn-st-tab').classList.add('active');
+        document.getElementById('btn-ad-tab').classList.remove('active');
+      } else {
+        document.getElementById('student-form').style.display = 'none';
+        document.getElementById('admin-form').style.display = 'block';
+        document.getElementById('btn-ad-tab').classList.add('active');
+        document.getElementById('btn-st-tab').classList.remove('active');
+      }
+    }
+
+    function handleStudentLogin(e) {
+      e.preventDefault();
+      let name = document.getElementById('st-name').value.trim();
+      let id = document.getElementById('st-id').value.trim();
+      let course = document.getElementById('st-course').value;
+
+      let db = getDB();
+      if(!db.students) db.students = {};
+      if(!db.students[id]) {
+        db.students[id] = { name: name, course: course, attendance: "88.0%", cgpa: "8.50", fee: "Cleared" };
+        saveDB(db);
+      }
+
+      let session = { role: 'student', name: name, id: id, course: course };
+      localStorage.setItem(sessionKey, JSON.stringify(session));
+      startApp(session);
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      let id = document.getElementById('ad-id').value.trim();
+      let pass = document.getElementById('ad-pass').value.trim();
 
       if(id === 'surajsanwal' && pass === '6398655543') {
-        loggedUser = { role: 'admin' };
-        document.getElementById('login-box').style.display = 'none';
-        document.getElementById('dashboard').style.display = 'block';
-        document.getElementById('dash-title').textContent = "Admin Control Panel";
-        document.getElementById('user-info').textContent = "Suraj Sanwal (Faculty)";
-        document.getElementById('user-sub').textContent = "Admin ID: surajsanwal";
-        document.getElementById('student-actions').style.display = 'none';
+        let session = { role: 'admin' };
+        localStorage.setItem(sessionKey, JSON.stringify(session));
+        startApp(session);
       } else {
-        alert("Wrong ID or Password! Use ID: surajsanwal & Pass: 6398655543");
+        alert("❌ Wrong Admin ID or Password! Use ID: surajsanwal & Pass: 6398655543");
       }
     }
 
-    function sendWhatsApp() {
-      if(loggedUser && loggedUser.role === 'student') {
-        let msg = `Student Registration Details:\nName: ${loggedUser.name}\nRoll No: ${loggedUser.roll}\nCourse: ${loggedUser.course}`;
-        window.open(`https://api.whatsapp.com/send?phone=916398655543&text=${encodeURIComponent(msg)}`, '_blank');
-      }
-    }
+    function startApp(session) {
+      document.getElementById('login-section').style.display = 'none';
+      document.getElementById('dashboard-section').style.display = 'block';
 
-    function downloadPDF(title, content) {
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF();
-      doc.setFillColor(30, 58, 138);
-      doc.rect(0, 0, 210, 25, 'F');
-      doc.setTextColor(255, 255, 255);
-      doc.setFontSize(16);
-      doc.text("CampusConnect Portal", 15, 16);
+      let db = getDB();
 
-      doc.setTextColor(15, 23, 42);
-      doc.setFontSize(14);
-      doc.text(title, 15, 40);
-
-      doc.setFontSize(11);
-      doc.setTextColor(60, 60, 60);
-      let split = doc.splitTextToSize(content, 180);
-      doc.text(split, 15, 50);
-      doc.save(title.replace(/[^a-z0-9]/gi, '_') + ".pdf");
-    }
-
-    function logout() {
-      document.getElementById('dashboard').style.display = 'none';
-      document.getElementById('login-box').style.display = 'block';
-      loggedUser = null;
-    }
-  </script>
-</body>
-</html>
+      if(session.role
