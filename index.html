@@ -218,6 +218,12 @@
             </form>
           </div>
 
+          <!-- Registered Students List (NEW FEATURE) -->
+          <div class="panel">
+            <h3>📋 Registered Students Directory (Added Records)</h3>
+            <div id="admin-students-list" style="max-height: 220px; overflow-y: auto;"></div>
+          </div>
+
           <!-- Add Notice -->
           <div class="panel">
             <h3>📢 Publish Notice</h3>
@@ -248,14 +254,14 @@
     };
 
     function getDB() {
-      let d = localStorage.getItem('cc_db_v3');
+      let d = localStorage.getItem('cc_db_v4');
       if (!d) {
-        localStorage.setItem('cc_db_v3', JSON.stringify(defaultDB));
+        localStorage.setItem('cc_db_v4', JSON.stringify(defaultDB));
         return defaultDB;
       }
       return JSON.parse(d);
     }
-    function saveDB(db) { localStorage.setItem('cc_db_v3', JSON.stringify(db)); }
+    function saveDB(db) { localStorage.setItem('cc_db_v4', JSON.stringify(db)); }
 
     function switchRole(role) {
       document.getElementById('btn-st').classList.toggle('active', role === 'student');
@@ -266,7 +272,7 @@
 
     function resetApp() {
       if(confirm("Reset database?")) {
-        localStorage.removeItem('cc_db_v3');
+        localStorage.removeItem('cc_db_v4');
         localStorage.removeItem('cc_session');
         location.reload();
       }
@@ -296,6 +302,7 @@
     function renderUI(isAdmin) {
       const db = getDB();
       
+      // Notices
       let nHtml = "";
       db.notices.forEach(n => {
         let del = isAdmin ? `<button class="delete-btn" onclick="delNotice(${n.id})">Delete</button>` : '';
@@ -304,11 +311,27 @@
       document.getElementById('home-notices').innerHTML = nHtml;
       document.getElementById('all-notices').innerHTML = nHtml;
 
+      // Materials
       let mHtml = "";
       db.materials.forEach(m => {
         mHtml += `<div class="list-item"><div><strong>${m.title}</strong></div><button class="download-btn" onclick="downloadPDF('${m.title}', '${m.content}')">Download PDF</button></div>`;
       });
       document.getElementById('mat-list').innerHTML = mHtml;
+
+      // Admin Students List
+      if(isAdmin) {
+        let sHtml = "";
+        const keys = Object.keys(db.students);
+        if(keys.length === 0) {
+          sHtml = `<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:10px;">No students added yet.</p>`;
+        } else {
+          keys.forEach(id => {
+            let s = db.students[id];
+            sHtml += `<div class="list-item"><div><strong>${s.name}</strong> <small>Roll No: ${id} | Att: ${s.attendance} | CGPA: ${s.cgpa}</small></div><button class="delete-btn" onclick="delStudent('${id}')">Remove</button></div>`;
+          });
+        }
+        document.getElementById('admin-students-list').innerHTML = sHtml;
+      }
     }
 
     function startApp(session) {
@@ -360,68 +383,4 @@
       const passInput = document.getElementById('a-pass').value.trim();
 
       if(idInput === 'surajsanwal' && passInput === '6398655543') {
-        const session = { role: 'admin' };
-        localStorage.setItem('cc_session', JSON.stringify(session));
-        startApp(session);
-      } else {
-        alert("Wrong Admin ID or Password!");
-      }
-    });
-
-    document.getElementById('admin-add-stu').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const db = getDB();
-      const id = document.getElementById('ast-id').value.trim();
-      db.students[id] = {
-        name: document.getElementById('ast-name').value.trim(),
-        course: "B.Sc. Computer Science",
-        attendance: document.getElementById('ast-att').value.trim(),
-        cgpa: document.getElementById('ast-cgpa').value.trim(),
-        fee: document.getElementById('ast-fee').value
-      };
-      saveDB(db);
-      e.target.reset();
-      alert("✅ Student data saved successfully!");
-    });
-
-    document.getElementById('admin-add-notice').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const db = getDB();
-      db.notices.unshift({
-        id: Date.now(),
-        date: new Date().toLocaleDateString(),
-        title: document.getElementById('an-title').value.trim(),
-        desc: document.getElementById('an-desc').value.trim()
-      });
-      saveDB(db);
-      renderUI(true);
-      e.target.reset();
-      alert("✅ Notice posted!");
-    });
-
-    function delNotice(id) {
-      const db = getDB();
-      db.notices = db.notices.filter(n => n.id !== id);
-      saveDB(db);
-      renderUI(true);
-    }
-
-    function switchTab(t) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
-      document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === `tab-${t}`));
-    }
-    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-
-    document.getElementById('logout-btn').addEventListener('click', () => {
-      localStorage.removeItem('cc_session');
-      document.getElementById('dashboard-screen').style.display = 'none';
-      document.getElementById('login-screen').style.display = 'flex';
-    });
-
-    window.addEventListener('DOMContentLoaded', () => {
-      let s = localStorage.getItem('cc_session');
-      if(s) startApp(JSON.parse(s));
-    });
-  </script>
-</body>
-</html>
+        const session = { role
