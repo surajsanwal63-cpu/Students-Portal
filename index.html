@@ -188,7 +188,7 @@
       <!-- MATERIALS -->
       <div id="tab-materials" class="tab-content">
         <div class="panel">
-          <h3>Study Notes (Click to Download PDF)</h3>
+          <h3>Study Notes & Uploaded PDFs</h3>
           <div id="mat-list"></div>
         </div>
       </div>
@@ -218,13 +218,23 @@
             </form>
           </div>
 
-          <!-- Registered Students List (NEW FEATURE) -->
+          <!-- Registered Students List -->
           <div class="panel">
-            <h3>📋 Registered Students Directory (Added Records)</h3>
+            <h3>📋 Registered Students Directory</h3>
             <div id="admin-students-list" style="max-height: 220px; overflow-y: auto;"></div>
           </div>
 
-        <!-- Upload PDF Material from Laptop -->
+          <!-- Add Notice -->
+          <div class="panel">
+            <h3>📢 Publish Notice</h3>
+            <form id="admin-add-notice">
+              <div class="form-group"><label>Title</label><input type="text" id="an-title" placeholder="Notice Title" required /></div>
+              <div class="form-group"><label>Details</label><textarea id="an-desc" rows="2" placeholder="Notice details..." required></textarea></div>
+              <button type="submit" class="btn-primary">Post Notice</button>
+            </form>
+          </div>
+
+          <!-- Upload PDF from Laptop -->
           <div class="panel">
             <h3>📁 Upload PDF Note from Laptop</h3>
             <form id="admin-add-pdf">
@@ -233,6 +243,9 @@
               <button type="submit" class="btn-primary">Upload & Save PDF</button>
             </form>
           </div>
+
+        </div>
+      </div>
     </main>
   </section>
 
@@ -245,20 +258,19 @@
         { id: 1, date: "02 Dec 2026", title: "Practical lab submissions open till 12th Dec.", desc: "Submit all lab files on time." }
       ],
       materials: [
-        { id: 1, title: "Data Structures Lab Manual", content: "Stack, Queue, Linked List implementation notes." },
-        { id: 2, title: "Web Technology Notes", content: "HTML, CSS, JavaScript complete guide." }
+        { id: 1, title: "Data Structures Lab Manual", content: "Stack, Queue, Linked List implementation notes.", isUploadedFile: false }
       ]
     };
 
     function getDB() {
-      let d = localStorage.getItem('cc_db_v4');
+      let d = localStorage.getItem('cc_db_v5');
       if (!d) {
-        localStorage.setItem('cc_db_v4', JSON.stringify(defaultDB));
+        localStorage.setItem('cc_db_v5', JSON.stringify(defaultDB));
         return defaultDB;
       }
       return JSON.parse(d);
     }
-    function saveDB(db) { localStorage.setItem('cc_db_v4', JSON.stringify(db)); }
+    function saveDB(db) { localStorage.setItem('cc_db_v5', JSON.stringify(db)); }
 
     function switchRole(role) {
       document.getElementById('btn-st').classList.toggle('active', role === 'student');
@@ -269,7 +281,7 @@
 
     function resetApp() {
       if(confirm("Reset database?")) {
-        localStorage.removeItem('cc_db_v4');
+        localStorage.removeItem('cc_db_v5');
         localStorage.removeItem('cc_session');
         location.reload();
       }
@@ -308,14 +320,15 @@
       document.getElementById('home-notices').innerHTML = nHtml;
       document.getElementById('all-notices').innerHTML = nHtml;
 
-     // Materials (Supports both text notes and uploaded laptop PDFs)
+      // Materials (Supports text notes & uploaded laptop PDFs)
       let mHtml = "";
       db.materials.forEach(m => {
         let btnAction = m.isUploadedFile 
-          ? `<a href="${m.fileData}" download="${m.fileName}" class="download-btn" style="text-decoration:none;">Download PDF</a>`
+          ? `<a href="${m.fileData}" download="${m.fileName}" class="download-btn" style="text-decoration:none; display:inline-block;">Download PDF</a>`
           : `<button class="download-btn" onclick="downloadPDF('${m.title}', '${m.content}')">Download PDF</button>`;
         
-        mHtml += `<div class="list-item"><div><strong>${m.title}</strong></div>${btnAction}</div>`;
+        let del = isAdmin ? `<button class="delete-btn" onclick="delMaterial(${m.id})">Delete</button>` : '';
+        mHtml += `<div class="list-item"><div><strong>${m.title}</strong></div><div style="display:flex;gap:4px;">${btnAction}${del}</div></div>`;
       });
       document.getElementById('mat-list').innerHTML = mHtml;
 
@@ -351,9 +364,7 @@
         document.getElementById('nav-admin').style.display = 'none';
         let stu = db.students[session.id];
         
-        // अगर स्टूडेंट डेटाबेस में नहीं है, तो उसके नाम और आईडी के हिसाब से अलग/रैंडम अटेंडेंस और सीजीपीए जनरेट करें
         if(!stu) {
-          // आईडी के आखिरी अंकों के आधार पर अलग डेटा बनाने का तरीका ताकि हर स्टूडेंट का अलग दिखे
           let randomAtt = (75 + (parseInt(session.id.slice(-2)) || 5) % 20) + "%";
           let randomCgpa = (7.0 + ((parseInt(session.id.slice(-1)) || 3) * 0.2)).toFixed(2);
           
@@ -431,41 +442,12 @@
       alert("✅ Notice posted!");
     });
 
-    function delNotice(id) {
-      const db = getDB();
-      db.notices = db.notices.filter(n => n.id !== id);
-      saveDB(db);
-      renderUI(true);
-    }
+    // Laptop PDF Upload Handler
+    document.getElementById('admin-add-pdf').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fileInput = document.getElementById('pdf-file');
+      const title = document.getElementById('pdf-title').value.trim();
 
-    function delStudent(id) {
-      const db = getDB();
-      delete db.students[id];
-      saveDB(db);
-      renderUI(true);
-    }
-
-    function switchTab(t) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
-      document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === `tab-${t}`));
-    }
-    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-
-    document.getElementById('logout-btn').addEventListener('click', () => {
-      localStorage.removeItem('cc_session');
-      document.getElementById('dashboard-screen').style.display = 'none';
-      document.getElementById('login-screen').style.display = 'flex';
-    });
-
-    window.addEventListener('DOMContentLoaded', () => {
-      let s = localStorage.getItem('cc_session');
-      if(s) startApp(JSON.parse(s));
-    });
-    document.getElementById('logout-btn').addEventListener('click', () => {
-  localStorage.removeItem('cc_session');
-  document.getElementById('dashboard-screen').style.display = 'none';
-  document.getElementById('login-screen').style.display = 'flex';
-});
-  </script>
-</body>
-</html>
+      if(fileInput.files.length > 0) {
+        const file = fileInput.files[0];
+        const reader = new FileReader();
