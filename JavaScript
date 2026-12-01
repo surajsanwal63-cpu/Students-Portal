@@ -1,0 +1,3 @@
+function login() {
+alert("Welcome to Institute of Technology, Gopeshwar Students Portal!");
+}
