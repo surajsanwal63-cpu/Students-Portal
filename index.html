@@ -1,97 +1,110 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CampusConnect Portal</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background: #f8fafc; color: #1e293b; min-height: 100vh; display: flex; flex-direction: column; }
-    
-    /* Login Screen */
-    #login-section {
-      flex: 1; background: linear-gradient(135deg, #0f172a, #1e3a8a);
-      display: flex; align-items: center; justify-content: center; padding: 20px;
-    }
-    .login-box {
-      background: #ffffff; width: 100%; max-width: 400px;
-      padding: 30px; border-radius: 16px; box-shadow: 0 15px 30px rgba(0,0,0,0.3);
-    }
-    .login-box h2 { text-align: center; color: #1e3a8a; margin-bottom: 8px; font-size: 22px; }
-    .login-box p { text-align: center; color: #64748b; font-size: 13px; margin-bottom: 20px; }
-    
-    .tab-toggle { display: flex; background: #f1f5f9; padding: 4px; border-radius: 8px; margin-bottom: 20px; }
-    .tab-btn {
-      flex: 1; padding: 8px; border: none; background: transparent;
-      font-weight: 600; font-size: 13px; color: #64748b; border-radius: 6px; cursor: pointer;
-    }
-    .tab-btn.active { background: #ffffff; color: #1e3a8a; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-    
-    .form-group { margin-bottom: 15px; text-align: left; }
-    .form-group label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; outline: none;
-    }
-    .form-group input:focus { border-color: #2563eb; }
-    
-    .btn-submit {
-      width: 100%; padding: 11px; background: #2563eb; color: #fff;
-      border: none; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; margin-top: 5px;
-    }
-    .btn-submit:hover { background: #1d4ed8; }
-
-    /* Dashboard */
-    #dashboard-section { display: none; flex: 1; }
-    header { background: #1e3a8a; color: #fff; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; }
-    .logout-btn { background: #ef4444; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px; }
-    
-    .main-container { max-width: 900px; margin: 25px auto; padding: 0 15px; width: 100%; }
-    .welcome-card { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; padding: 20px; border-radius: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
-    
-    .panel { background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 15px; }
-    .panel h3 { font-size: 16px; color: #1e3a8a; margin-bottom: 15px; }
-    
-    .item-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-size: 13px; }
-    .item-row:last-child { border-bottom: none; }
-    
-    .action-btn { background: #2563eb; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; }
-    .del-btn { background: #fee2e2; color: #dc2626; border: none; padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+    body { background: #0f172a; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    .card { background: #1e293b; padding: 30px; border-radius: 12px; width: 100%; max-width: 380px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+    h2 { text-align: center; margin-bottom: 20px; color: #38bdf8; }
+    .group { margin-bottom: 15px; }
+    label { display: block; font-size: 13px; margin-bottom: 5px; color: #cbd5e1; }
+    input { width: 100%; padding: 10px; border: 1px solid #475569; border-radius: 6px; background: #0f172a; color: #fff; outline: none; }
+    button { width: 100%; padding: 11px; background: #2563eb; color: #fff; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    button:hover { background: #1d4ed8; }
+    #dash { display: none; text-align: center; }
   </style>
 </head>
 <body>
 
-  <!-- LOGIN SECTION -->
-  <div id="login-section">
-    <div class="login-box">
-      <h2>CampusConnect</h2>
-      <p>Student & Faculty Portal</p>
-      
-      <div class="tab-toggle">
-        <button class="tab-btn active" id="btn-st-tab" onclick="switchTab('student')">Student Login</button>
-        <button class="tab-btn" id="btn-ad-tab" onclick="switchTab('admin')">Admin Login</button>
+  <div class="card" id="login-box">
+    <h2>CampusConnect Login</h2>
+    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+      <button onclick="setRole('student')" id="btn-st" style="background:#2563eb;">Student</button>
+      <button onclick="setRole('admin')" id="btn-ad" style="background:#475569;">Admin</button>
+    </div>
+
+    <!-- Student Form -->
+    <div id="form-st">
+      <div class="group">
+        <label>Full Name</label>
+        <input type="text" id="s-name" placeholder="Enter name">
       </div>
+      <div class="group">
+        <label>Roll Number</label>
+        <input type="text" id="s-roll" placeholder="Enter roll no">
+      </div>
+      <button onclick="loginStudent()">Login as Student</button>
+    </div>
 
-      <!-- Student Form -->
-      <form id="student-form" onsubmit="handleStudentLogin(event)">
-        <div class="form-group">
-          <label>Full Name</label>
-          <input type="text" id="st-name" placeholder="Enter your name" required>
-        </div>
-        <div class="form-group">
-          <label>Roll Number / ID</label>
-          <input type="text" id="st-id" placeholder="Enter roll number" required>
-        </div>
-        <div class="form-group">
-          <label>Course</label>
-          <select id="st-course">
-            <option value="B.Sc. Computer Science">B.Sc. Computer Science</option>
-            <option value="BCA">BCA</option>
-            <option value="B.Tech CS">B.Tech CS</option>
-          </select>
-        </div>
-        <button type="submit" class="btn-submit">Login to Dashboard</button>
-      </form>
+    <!-- Admin Form -->
+    <div id="form-ad" style="display:none;">
+      <div class="group">
+        <label>Admin ID</label>
+        <input type="text" id="a-id" value="surajsanwal">
+      </div>
+      <div class="group">
+        <label>Password</label>
+        <input type="password" id="a-pass" value="6398655543">
+      </div>
+      <button onclick="loginAdmin()">Login as Admin</button>
+    </div>
+  </div>
 
-      <!-- Admin Form -->
-      <form id="admin-form"
+  <div class="card" id="dash">
+    <h2 id="welcome-text">Welcome</h2>
+    <p id="info-text" style="color: #94a3b8; margin-bottom: 20px;"></p>
+    <button onclick="logout()" style="background: #dc2626;">Logout</button>
+  </div>
+
+  <script>
+    function setRole(role) {
+      if(role === 'student') {
+        document.getElementById('form-st').style.display = 'block';
+        document.getElementById('form-ad').style.display = 'none';
+        document.getElementById('btn-st').style.background = '#2563eb';
+        document.getElementById('btn-ad').style.background = '#475569';
+      } else {
+        document.getElementById('form-st').style.display = 'none';
+        document.getElementById('form-ad').style.display = 'block';
+        document.getElementById('btn-ad').style.background = '#2563eb';
+        document.getElementById('btn-st').style.background = '#475569';
+      }
+    }
+
+    function loginStudent() {
+      let name = document.getElementById('s-name').value.trim();
+      let roll = document.getElementById('s-roll').value.trim();
+      if(!name || !roll) {
+        alert("Please fill all fields!");
+        return;
+      }
+      document.getElementById('login-box').style.display = 'none';
+      document.getElementById('dash').style.display = 'block';
+      document.getElementById('welcome-text').textContent = "Welcome, " + name;
+      document.getElementById('info-text').textContent = "Student Roll No: " + roll;
+    }
+
+    function loginAdmin() {
+      let id = document.getElementById('a-id').value.trim();
+      let pass = document.getElementById('a-pass').value.trim();
+      
+      if(id === 'surajsanwal' && pass === '6398655543') {
+        document.getElementById('login-box').style.display = 'none';
+        document.getElementById('dash').style.display = 'block';
+        document.getElementById('welcome-text').textContent = "Suraj Sanwal (Admin Dashboard)";
+        document.getElementById('info-text').textContent = "Faculty & Student Management Panel Active.";
+      } else {
+        alert("Wrong ID or Password! Use ID: surajsanwal & Pass: 6398655543");
+      }
+    }
+
+    function logout() {
+      document.getElementById('dash').style.display = 'none';
+      document.getElementById('login-box').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
