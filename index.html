@@ -18,14 +18,16 @@
     .login-box {
       background: #ffffff; width: 100%; max-width: 400px;
       padding: 30px; border-radius: 16px; box-shadow: 0 20px 25px rgba(0,0,0,0.3);
+      position: relative; z-index: 10;
     }
     .login-box h2 { text-align: center; color: #1e3a8a; margin-bottom: 6px; font-size: 22px; font-weight: 800; }
     .login-box p { text-align: center; color: #64748b; font-size: 13px; margin-bottom: 20px; }
 
-    .tab-toggle { display: flex; background: #f1f5f9; padding: 4px; border-radius: 10px; margin-bottom: 20px; }
+    .tab-toggle { display: flex; background: #f1f5f9; padding: 4px; border-radius: 10px; margin-bottom: 20px; position: relative; z-index: 20; }
     .tab-btn {
-      flex: 1; padding: 9px; border: none; background: transparent;
+      flex: 1; padding: 10px; border: none; background: transparent;
       font-weight: 700; font-size: 13px; color: #64748b; border-radius: 8px; cursor: pointer;
+      text-align: center;
     }
     .tab-btn.active { background: #ffffff; color: #1e3a8a; box-shadow: 0 2px 4px rgba(0,0,0,0.08); }
 
@@ -79,8 +81,8 @@
       <p>Digital Student & Faculty Portal</p>
       
       <div class="tab-toggle">
-        <button class="tab-btn active" id="btn-st-tab" onclick="switchLoginRole('student')">Student Login</button>
-        <button class="tab-btn" id="btn-ad-tab" onclick="switchLoginRole('admin')">Admin Login</button>
+        <button type="button" class="tab-btn active" id="btn-st-tab" onclick="switchLoginRole('student')">Student Login</button>
+        <button type="button" class="tab-btn" id="btn-ad-tab" onclick="switchLoginRole('admin')">Admin Login</button>
       </div>
 
       <!-- Student Form -->
@@ -234,8 +236,8 @@
   </div>
 
   <script>
-    const dbKey = "campus_master_db_v21";
-    const sessionKey = "campus_session_v21";
+    const dbKey = "campus_master_db_v22";
+    const sessionKey = "campus_session_v22";
 
     const defaultDB = {
       students: {
@@ -418,4 +420,3 @@
           let st = db.students[id];
           sHtml += `<div class="item-row"><div><strong>${st.name}</strong> <small style="color:#64748b">(${id}) | Att: ${st.attendance}</small></div><button class="del-btn" onclick="delStudent('${id}')">Remove</button></div>`;
         });
-        document.getElementById('admin-student-list').innerHTML = sHtml || "<p style='font-size:12px;color:#64748b'>No students registe
