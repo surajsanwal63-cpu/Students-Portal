@@ -461,6 +461,11 @@
       let s = localStorage.getItem('cc_session');
       if(s) startApp(JSON.parse(s));
     });
+    document.getElementById('logout-btn').addEventListener('click', () => {
+  localStorage.removeItem('cc_session');
+  document.getElementById('dashboard-screen').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+});
   </script>
 </body>
 </html>
