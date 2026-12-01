@@ -349,11 +349,18 @@
       } else {
         document.getElementById('nav-admin').style.display = 'none';
         let stu = db.students[session.id];
+        
+        // अगर स्टूडेंट डेटाबेस में नहीं है, तो उसके नाम और आईडी के हिसाब से अलग/रैंडम अटेंडेंस और सीजीपीए जनरेट करें
         if(!stu) {
-          stu = { name: session.name, course: session.course, attendance: "84%", cgpa: "8.5", fee: "Cleared" };
+          // आईडी के आखिरी अंकों के आधार पर अलग डेटा बनाने का तरीका ताकि हर स्टूडेंट का अलग दिखे
+          let randomAtt = (75 + (parseInt(session.id.slice(-2)) || 5) % 20) + "%";
+          let randomCgpa = (7.0 + ((parseInt(session.id.slice(-1)) || 3) * 0.2)).toFixed(2);
+          
+          stu = { name: session.name, course: session.course, attendance: randomAtt, cgpa: randomCgpa, fee: "Cleared" };
           db.students[session.id] = stu;
           saveDB(db);
         }
+        
         document.getElementById('d-name').textContent = `Welcome, ${stu.name}`;
         document.getElementById('d-course').textContent = stu.course;
         document.getElementById('d-id').textContent = `ID: ${session.id}`;
