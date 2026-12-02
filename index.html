@@ -224,13 +224,13 @@
             <div id="admin-students-list" style="max-height: 220px; overflow-y: auto;"></div>
           </div>
 
-          <!-- Upload PDF Material from Laptop -->
+          <!-- Add Notice -->
           <div class="panel">
-            <h3>📁 Upload PDF Note from Laptop</h3>
-            <form id="admin-add-pdf">
-              <div class="form-group"><label>PDF Title / Subject Name</label><input type="text" id="pdf-title" placeholder="e.g. C Programming Notes" required /></div>
-              <div class="form-group"><label>Select PDF File from Laptop</label><input type="file" id="pdf-file" accept="application/pdf" required /></div>
-              <button type="submit" class="btn-primary">Upload & Save PDF</button>
+            <h3>📢 Publish Notice</h3>
+            <form id="admin-add-notice">
+              <div class="form-group"><label>Title</label><input type="text" id="an-title" placeholder="Notice Title" required /></div>
+              <div class="form-group"><label>Details</label><textarea id="an-desc" rows="2" placeholder="Notice details..." required></textarea></div>
+              <button type="submit" class="btn-primary">Post Notice</button>
             </form>
           </div>
 
