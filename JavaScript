@@ -1,0 +1,61 @@
+function bookHotel(hotelName, hotelPrice) {
+document.getElementById("hotel").value = hotelName;
+document.getElementById("price").value = hotelPrice;
+
+document.getElementById("booking").scrollIntoView({
+    behavior: "smooth"
+});
+
+}
+
+document.getElementById("bookingForm").addEventListener("submit", function(event) {
+
+event.preventDefault();
+
+let name = document.getElementById("name").value;
+let email = document.getElementById("email").value;
+let hotel = document.getElementById("hotel").value;
+let checkin = document.getElementById("checkin").value;
+let checkout = document.getElementById("checkout").value;
+let price = Number(document.getElementById("price").value);
+
+let startDate = new Date(checkin);
+let endDate = new Date(checkout);
+
+let days = Math.round((endDate - startDate) / (1000 * 60 * 60 * 24));
+
+if (days <= 0) {
+    alert("Please select a valid Check-out date!");
+    return;
+}
+
+let total = days * price;
+
+let booking = {
+    name: name,
+    email: email,
+    hotel: hotel,
+    checkin: checkin,
+    checkout: checkout,
+    nights: days,
+    total: total
+};
+
+let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+bookings.push(booking);
+
+localStorage.setItem("bookings", JSON.stringify(bookings));
+
+document.getElementById("result").innerHTML = `
+    <h3>Booking Successful! 🎉</h3>
+    <p>Name: ${name}</p>
+    <p>Hotel: ${hotel}</p>
+    <p>Total Nights: ${days}</p>
+    <p>Total Amount: ₹${total}</p>
+    <p>Booking Saved Successfully!</p>
+`;
+
+document.getElementById("bookingForm").reset();
+
+});
