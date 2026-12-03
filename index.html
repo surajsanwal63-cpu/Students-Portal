@@ -33,7 +33,7 @@
       flex-direction: column;
     }
 
-    /* ================= 1. LOGIN SCREEN (EXACT UMS STRUCTURE) ================= */
+    /* LOGIN SCREEN */
     #login-screen {
       display: flex;
       flex-direction: column;
@@ -43,7 +43,7 @@
 
     .login-hero {
       position: relative;
-      height: 290px;
+      height: 280px;
       background: linear-gradient(180deg, rgba(2, 119, 189, 0.85) 0%, rgba(3, 169, 244, 0.45) 55%, rgba(0, 0, 0, 0.25) 100%),
                   url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
       display: flex;
@@ -55,8 +55,8 @@
     }
 
     .uni-logo-circle {
-      width: 72px;
-      height: 72px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
       background: #ffffff;
       border: 3px solid #dc2626;
@@ -65,18 +65,17 @@
       justify-content: center;
       font-weight: 800;
       color: var(--navy-main);
-      font-size: 15px;
+      font-size: 14px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .login-hero h1 {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
-      max-width: 520px;
+      max-width: 500px;
       padding: 0 16px;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
-      line-height: 1.35;
     }
 
     .login-box {
@@ -113,7 +112,7 @@
     .login-heading {
       text-align: center;
       color: var(--sky-blue);
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 700;
       margin-bottom: 18px;
     }
@@ -171,8 +170,7 @@
       height: 42px;
       border: 1px solid #cbd5e1;
       border-radius: 4px;
-      background: repeating-linear-gradient(0deg, #f8fafc, #f8fafc 6px, #e2e8f0 6px, #e2e8f0 7px),
-                  repeating-linear-gradient(90deg, #f8fafc, #f8fafc 10px, #e2e8f0 10px, #e2e8f0 11px);
+      background: repeating-linear-gradient(0deg, #f8fafc, #f8fafc 6px, #e2e8f0 6px, #e2e8f0 7px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -223,7 +221,7 @@
       margin-top: auto;
     }
 
-    /* ================= 2. UMS PORTAL SHELL ================= */
+    /* PORTAL SHELL */
     #portal-screen {
       display: none;
       flex-direction: column;
@@ -249,8 +247,8 @@
     }
 
     .ums-logo-sm {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: 2px solid #dc2626;
       background: var(--navy-main);
@@ -300,7 +298,7 @@
       padding: 4px;
     }
 
-    /* ================= LEFT/CENTER NAVY ACCORDION MENU ================= */
+    /* NAVY ACCORDION MENU */
     .navy-menu-drawer {
       display: none;
       position: fixed;
@@ -317,13 +315,9 @@
       overflow-y: auto;
     }
 
-    .navy-menu-drawer.open {
-      display: block;
-    }
+    .navy-menu-drawer.open { display: block; }
 
-    .menu-row {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
+    .menu-row { border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
 
     .menu-btn {
       width: 100%;
@@ -340,19 +334,10 @@
       cursor: pointer;
     }
 
-    .menu-btn.gold-bar {
-      background-color: var(--gold-accent);
-      color: #ffffff;
-    }
+    .menu-btn.gold-bar { background-color: var(--gold-accent); color: #ffffff; }
 
-    .sub-list {
-      display: none;
-      background: #ffffff;
-    }
-
-    .sub-list.open {
-      display: block;
-    }
+    .sub-list { display: none; background: #ffffff; }
+    .sub-list.open { display: block; }
 
     .sub-list button {
       width: 100%;
@@ -365,14 +350,9 @@
       color: #1f2937;
       cursor: pointer;
     }
+    .sub-list button:hover { background: #f1f5f9; color: var(--navy-main); font-weight: 600; }
 
-    .sub-list button:hover {
-      background: #f1f5f9;
-      color: var(--navy-main);
-      font-weight: 600;
-    }
-
-    /* ================= RIGHT PROFILE SIDEBAR (SCREENSHOT 5) ================= */
+    /* PROFILE SIDEBAR */
     .profile-drawer {
       display: none;
       position: fixed;
@@ -385,36 +365,16 @@
       box-shadow: -5px 0 25px rgba(0, 0, 0, 0.25);
       flex-direction: column;
     }
-
-    .profile-drawer.open {
-      display: flex;
-    }
+    .profile-drawer.open { display: flex; }
 
     .profile-drawer-top {
       background: #e5e7eb;
       padding: 20px 16px;
       border-bottom: 1px solid #d1d5db;
     }
-
-    .profile-drawer-top h4 {
-      font-size: 0.95rem;
-      color: #111827;
-      margin-bottom: 3px;
-    }
-
-    .profile-drawer-top span {
-      display: block;
-      font-size: 0.78rem;
-      color: #6b7280;
-      font-weight: 600;
-    }
-
-    .profile-drawer-top small {
-      display: block;
-      font-size: 0.74rem;
-      color: #4b5563;
-      margin-top: 6px;
-    }
+    .profile-drawer-top h4 { font-size: 0.95rem; color: #111827; margin-bottom: 3px; }
+    .profile-drawer-top span { display: block; font-size: 0.78rem; color: #6b7280; font-weight: 600; }
+    .profile-drawer-top small { display: block; font-size: 0.74rem; color: #4b5563; margin-top: 6px; }
 
     .profile-drawer-item {
       padding: 14px 16px;
@@ -427,7 +387,7 @@
       width: 100%;
     }
 
-    /* ================= MAIN CONTAINER & DASHBOARD CARDS ================= */
+    /* MAIN CONTENT */
     .ums-content {
       width: 100%;
       max-width: 760px;
@@ -436,12 +396,7 @@
       flex: 1;
     }
 
-    .section-title {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: #1f2937;
-      margin-bottom: 14px;
-    }
+    .section-title { font-size: 1.25rem; font-weight: 600; color: #1f2937; margin-bottom: 14px; }
 
     .student-card-shell {
       background: #ffffff;
@@ -471,17 +426,8 @@
       font-weight: 700;
     }
 
-    .student-hero-navy p {
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      margin-bottom: 4px;
-    }
-
-    .student-hero-navy h3 {
-      font-size: 1.35rem;
-      letter-spacing: 0.5px;
-      margin-bottom: 12px;
-    }
+    .student-hero-navy p { font-size: 0.84rem; color: #cbd5e1; margin-bottom: 4px; }
+    .student-hero-navy h3 { font-size: 1.35rem; letter-spacing: 0.5px; margin-bottom: 12px; }
 
     .degree-badge {
       display: inline-block;
@@ -492,12 +438,7 @@
       font-weight: 600;
     }
 
-    .detail-cards-wrap {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .detail-cards-wrap { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
 
     .detail-box {
       border: 1px solid #e5e7eb;
@@ -510,143 +451,44 @@
     }
 
     .icon-square {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      font-size: 1.2rem;
-      flex-shrink: 0;
+      width: 42px; height: 42px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: #ffffff; font-size: 1.2rem; flex-shrink: 0;
     }
-
     .ic-pink { background: #d946ef; }
     .ic-green { background: #10b981; }
     .ic-amber { background: #f59e0b; }
     .ic-red { background: #ef4444; }
     .ic-cyan { background: #06b6d4; }
 
-    .detail-text small {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 3px;
-    }
+    .detail-text small { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 3px; }
+    .detail-text strong { font-size: 0.94rem; color: #111827; line-height: 1.35; }
 
-    .detail-text strong {
-      font-size: 0.94rem;
-      color: #111827;
-      line-height: 1.35;
-    }
+    .crumb-bar { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 12px; }
+    .crumb-bar span { color: #0284c7; font-weight: 600; cursor: pointer; }
 
-    /* ================= GRIEVANCE & DATA TABLES (SCREENSHOT 4) ================= */
-    .crumb-bar {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-    }
-
-    .crumb-bar span {
-      color: #0284c7;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .top-right-action {
-      display: flex;
-      justify-content: flex-end;
-      margin-bottom: 12px;
-    }
-
+    .top-right-action { display: flex; justify-content: flex-end; margin-bottom: 12px; }
     .btn-raise {
-      background: var(--navy-main);
-      color: #ffffff;
-      border: none;
-      padding: 9px 14px;
-      border-radius: 5px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
+      background: var(--navy-main); color: #ffffff; border: none;
+      padding: 9px 14px; border-radius: 5px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
     }
 
-    .dashed-panel {
-      background: #ffffff;
-      border: 1px dashed #9ca3af;
-      border-radius: 8px;
-      padding: 16px;
-    }
+    .dashed-panel { background: #ffffff; border: 1px dashed #9ca3af; border-radius: 8px; padding: 16px; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 520px; }
+    th { background: #fef3c7; color: #1f2937; padding: 10px 12px; text-align: left; font-size: 0.84rem; border-bottom: 1.5px solid #9ca3af; }
+    td { padding: 10px 12px; font-size: 0.84rem; border-bottom: 1px solid #e5e7eb; }
 
-    .table-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-      font-size: 0.85rem;
-    }
+    .ums-footer { background: #ffffff; border-top: 1px solid #e5e7eb; text-align: center; padding: 12px; font-size: 0.76rem; color: #374151; }
 
-    .table-scroll {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 520px;
-    }
-
-    th {
-      background: #fef3c7;
-      color: #1f2937;
-      padding: 10px 12px;
-      text-align: left;
-      font-size: 0.84rem;
-      border-bottom: 1.5px solid #9ca3af;
-    }
-
-    td {
-      padding: 10px 12px;
-      font-size: 0.84rem;
-      border-bottom: 1px solid #e5e7eb;
-    }
-
-    .ums-footer {
-      background: #ffffff;
-      border-top: 1px solid #e5e7eb;
-      text-align: center;
-      padding: 12px;
-      font-size: 0.76rem;
-      color: #374151;
-    }
-
-    /* Modal */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.5);
-      z-index: 80;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 80; align-items: center; justify-content: center; padding: 16px; }
     .modal-overlay.show { display: flex; }
-
-    .modal-box {
-      background: #ffffff;
-      width: 100%;
-      max-width: 400px;
-      border-radius: 8px;
-      padding: 20px;
-    }
+    .modal-box { background: #ffffff; width: 100%; max-width: 400px; border-radius: 8px; padding: 20px; }
   </style>
 </head>
 <body>
 
-  <!-- ==================== 1. LOGIN PAGE ==================== -->
+  <!-- LOGIN SCREEN -->
   <div id="login-screen">
     <div class="login-hero">
       <div class="uni-logo-circle">HSTU</div>
@@ -663,12 +505,12 @@
 
       <form id="ums-login-form" onsubmit="processLogin(event)">
         <div class="field-group">
-          <label for="inp-userid">User ID</label>
+          <label>User ID</label>
           <input type="text" id="inp-userid" class="text-input" placeholder="Enter User ID / Roll Number" required />
         </div>
 
         <div class="field-group">
-          <label for="inp-pwd">Password</label>
+          <label>Password</label>
           <div class="input-box">
             <input type="password" id="inp-pwd" class="text-input" placeholder="Enter Password" required />
             <span class="eye-toggle" onclick="togglePwd()">👁️</span>
@@ -680,10 +522,10 @@
             <label style="font-size:0.82rem;font-weight:600;display:block;margin-bottom:5px;">Captcha</label>
             <div class="captcha-img" id="captcha-code">H3NOU</div>
           </div>
-          <button type="button" class="captcha-refresh" title="Refresh Captcha" onclick="refreshCaptcha()">↻</button>
+          <button type="button" class="captcha-refresh" onclick="refreshCaptcha()">↻</button>
           <div>
-            <label for="inp-captcha" style="font-size:0.82rem;font-weight:600;display:block;margin-bottom:5px;">Enter Captcha</label>
-            <input type="text" id="inp-captcha" class="text-input" placeholder="" required />
+            <label style="font-size:0.82rem;font-weight:600;display:block;margin-bottom:5px;">Enter Captcha</label>
+            <input type="text" id="inp-captcha" class="text-input" required />
           </div>
         </div>
 
@@ -700,7 +542,7 @@
     </div>
   </div>
 
-  <!-- ==================== 2. PORTAL SHELL ==================== -->
+  <!-- PORTAL SCREEN -->
   <div id="portal-screen">
     <header class="ums-header">
       <div class="ums-brand">
@@ -708,17 +550,14 @@
         <div class="ums-title-wrap">
           <h2>University Management System</h2>
           <p>Himalayan State Technical University</p>
-          <div class="ums-user-thumb" id="header-avatar" onclick="toggleProfileDrawer()" title="Profile">SS</div>
+          <div class="ums-user-thumb" id="header-avatar" onclick="toggleProfileDrawer()">SS</div>
         </div>
       </div>
       <button class="menu-toggle-btn" onclick="toggleNavyMenu()">☰</button>
     </header>
 
-    <!-- Navy Blue & Gold Accordion Navigation -->
     <nav class="navy-menu-drawer" id="navy-menu">
-      <div class="menu-row">
-        <button class="menu-btn gold-bar" onclick="openPage('dashboard')">🧭 DASHBOARD</button>
-      </div>
+      <div class="menu-row"><button class="menu-btn gold-bar" onclick="openPage('dashboard')">🧭 DASHBOARD</button></div>
       <div class="menu-row">
         <button class="menu-btn" onclick="toggleSub('sub-master')"><span>🏛️ MASTER</span> <span>+</span></button>
         <div class="sub-list" id="sub-master">
@@ -726,55 +565,93 @@
           <button onclick="openPage('admin-records')" id="admin-menu-link" style="display:none;">Manage All Students (Admin)</button>
         </div>
       </div>
-      <div class="menu-row">
-        <button class="menu-btn" onclick="openPage('grievance')">✉️ GRIEVANCE</button>
-      </div>
+      <div class="menu-row"><button class="menu-btn" onclick="openPage('grievance')">✉️ GRIEVANCE</button></div>
       <div class="menu-row">
         <button class="menu-btn gold-bar" onclick="toggleSub('sub-trans')"><span>📈 TRANSACTIONS</span> <span>+</span></button>
         <div class="sub-list" id="sub-trans">
-          <button onclick="openPage('exam-form')">Regular Examination Form</button>
           <button onclick="openPage('fees')">Registration Online Payment Fees</button>
-          <button onclick="openPage('papers')">Old Question Paper Download</button>
           <button onclick="openPage('result')">Result</button>
         </div>
       </div>
       <div class="menu-row">
         <button class="menu-btn gold-bar" onclick="toggleSub('sub-report')"><span>📋 REPORT</span> <span>+</span></button>
         <div class="sub-list" id="sub-report">
-          <button onclick="openPage('circular')">View Circular</button>
           <button onclick="openPage('attendance')">View Attendance</button>
-          <button onclick="openPage('material')">Model Question Paper/Study Material</button>
-          <button onclick="openPage('fees')">Registration Fees Details</button>
+          <button onclick="openPage('material')">Study Material</button>
         </div>
       </div>
     </nav>
 
-    <!-- Right Profile Drawer (Screenshot 5) -->
     <aside class="profile-drawer" id="profile-drawer">
       <div class="profile-drawer-top">
         <h4 id="drawer-name">SURAT SINGH</h4>
         <span id="drawer-role">STUDENT</span>
-        <small>Last Login : 03/12/2026 at 5:05PM</small>
-        <div style="margin-top:8px;cursor:pointer;font-weight:700;" onclick="toggleProfileDrawer()">→</div>
+        <small>Last Login : 03/12/2026</small>
       </div>
       <button class="profile-drawer-item" onclick="openPage('dashboard'); toggleProfileDrawer();">👤 Profile</button>
       <button class="profile-drawer-item" style="color:#dc2626;font-weight:600;" onclick="signOut()">🚪 Sign Out</button>
     </aside>
 
-    <!-- Dynamic Main Area -->
     <main class="ums-content" id="ums-viewport"></main>
 
-    <footer class="ums-footer">
-      Copyright Himalayan State Technical University, Dehradun
-    </footer>
+    <footer class="ums-footer">Copyright Himalayan State Technical University, Dehradun</footer>
   </div>
 
-  <!-- Grievance Modal -->
   <div class="modal-overlay" id="grievance-modal">
     <div class="modal-box">
       <h3 style="margin-bottom:12px;color:var(--navy-main);">Lodge New Grievance</h3>
-      <div class="field-group">
-        <label>Grievance Category</label>
-        <select id="grv-cat" class="text-input">
-          <option>Examination / Result Query</option>
-          <option>Attendance Correction</option>
+      <div class="field-group"><label>Category</label><input type="text" id="grv-cat" class="text-input" value="Result Query" /></div>
+      <div class="login-actions">
+        <button class="btn-action btn-blue" onclick="addGrievance()">Submit</button>
+        <button class="btn-action btn-orange" onclick="closeGrvModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentRole = "student";
+    let captchaText = "H3NOU";
+    let userProfile = { name: "SURAT SINGH", roll: "25134700009", course: "BCA (BCA )", college: "INSTITUTE OF TECHNOLOGY, GOPESHWAR [134]", admissionYear: "2025", duration: "3 Years" };
+    let grievanceRecords = [];
+
+    function refreshCaptcha() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let res = "";
+      for (let i = 0; i < 5; i++) res += chars.charAt(Math.floor(Math.random() * chars.length));
+      captchaText = res;
+      document.getElementById("captcha-code").innerText = res;
+    }
+
+    function togglePwd() {
+      const el = document.getElementById("inp-pwd");
+      el.type = el.type === "password" ? "text" : "password";
+    }
+
+    function setLoginRole(role) {
+      currentRole = role;
+      document.getElementById("pill-student").classList.toggle("active", role === "student");
+      document.getElementById("pill-admin").classList.toggle("active", role === "admin");
+      document.getElementById("login-role-title").innerText = role === "student" ? "Student Login" : "Admin Login";
+    }
+
+    function resetForm() { document.getElementById("ums-login-form").reset(); refreshCaptcha(); }
+
+    function processLogin(e) {
+      e.preventDefault();
+      const uid = document.getElementById("inp-userid").value.trim();
+      const cap = document.getElementById("inp-captcha").value.trim().toUpperCase();
+
+      if (cap !== captchaText) { alert("Invalid Captcha!"); refreshCaptcha(); return; }
+
+      if (currentRole === "admin") {
+        userProfile.name = "ADMIN CONTROLLER";
+        userProfile.roll = uid || "ADMIN-01";
+        document.getElementById("drawer-name").innerText = "ADMIN CONTROLLER";
+        document.getElementById("drawer-role").innerText = "ADMINISTRATOR";
+        document.getElementById("header-avatar").innerText = "AD";
+        document.getElementById("admin-menu-link").style.display = "block";
+      } else {
+        userProfile.name = "SURAT SINGH";
+        userProfile.roll = uid || "25134700009";
+        document.getElementById("drawer-name").innerText = "SURAT SINGH";
+        document.getEle
