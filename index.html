@@ -1,4 +1,5 @@
-<!DOCTYPE html>
+
+    <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -118,7 +119,7 @@
     }
 
     .field-group {
-      margin-bottom: 15px;
+      margin-bottom: 16px;
     }
 
     .field-group label {
@@ -158,44 +159,11 @@
       font-size: 1.05rem;
     }
 
-    .captcha-grid {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 10px;
-      align-items: end;
-      margin-bottom: 22px;
-    }
-
-    .captcha-img {
-      height: 42px;
-      border: 1px solid #cbd5e1;
-      border-radius: 4px;
-      background: repeating-linear-gradient(0deg, #f8fafc, #f8fafc 6px, #e2e8f0 6px, #e2e8f0 7px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Courier New', monospace;
-      font-size: 1.3rem;
-      font-weight: 800;
-      font-style: italic;
-      letter-spacing: 3px;
-      color: #111827;
-      user-select: none;
-    }
-
-    .captcha-refresh {
-      background: none;
-      border: none;
-      color: #0284c7;
-      font-size: 1.3rem;
-      cursor: pointer;
-      padding: 8px 4px;
-    }
-
     .login-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
+      margin-top: 24px;
     }
 
     .btn-action {
@@ -469,189 +437,3 @@
 
     .top-right-action { display: flex; justify-content: flex-end; margin-bottom: 12px; }
     .btn-raise {
-      background: var(--navy-main); color: #ffffff; border: none;
-      padding: 9px 14px; border-radius: 5px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
-    }
-
-    .dashed-panel { background: #ffffff; border: 1px dashed #9ca3af; border-radius: 8px; padding: 16px; }
-    .table-scroll { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 520px; }
-    th { background: #fef3c7; color: #1f2937; padding: 10px 12px; text-align: left; font-size: 0.84rem; border-bottom: 1.5px solid #9ca3af; }
-    td { padding: 10px 12px; font-size: 0.84rem; border-bottom: 1px solid #e5e7eb; }
-
-    .ums-footer { background: #ffffff; border-top: 1px solid #e5e7eb; text-align: center; padding: 12px; font-size: 0.76rem; color: #374151; }
-
-    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 80; align-items: center; justify-content: center; padding: 16px; }
-    .modal-overlay.show { display: flex; }
-    .modal-box { background: #ffffff; width: 100%; max-width: 400px; border-radius: 8px; padding: 20px; }
-  </style>
-</head>
-<body>
-
-  <!-- LOGIN SCREEN -->
-  <div id="login-screen">
-    <div class="login-hero">
-      <div class="uni-logo-circle">HSTU</div>
-      <h1>Himalayan State Technical University, Dehradun</h1>
-    </div>
-
-    <div class="login-box">
-      <div class="role-pills">
-        <button type="button" class="role-pill-btn active" id="pill-student" onclick="setLoginRole('student')">Student Login</button>
-        <button type="button" class="role-pill-btn" id="pill-admin" onclick="setLoginRole('admin')">Admin Login</button>
-      </div>
-
-      <div class="login-heading" id="login-role-title">Student Login</div>
-
-      <form id="ums-login-form" onsubmit="processLogin(event)">
-        <div class="field-group">
-          <label>User ID</label>
-          <input type="text" id="inp-userid" class="text-input" placeholder="Enter User ID / Roll Number" required />
-        </div>
-
-        <div class="field-group">
-          <label>Password</label>
-          <div class="input-box">
-            <input type="password" id="inp-pwd" class="text-input" placeholder="Enter Password" required />
-            <span class="eye-toggle" onclick="togglePwd()">👁️</span>
-          </div>
-        </div>
-
-        <div class="captcha-grid">
-          <div>
-            <label style="font-size:0.82rem;font-weight:600;display:block;margin-bottom:5px;">Captcha</label>
-            <div class="captcha-img" id="captcha-code">H3NOU</div>
-          </div>
-          <button type="button" class="captcha-refresh" onclick="refreshCaptcha()">↻</button>
-          <div>
-            <label style="font-size:0.82rem;font-weight:600;display:block;margin-bottom:5px;">Enter Captcha</label>
-            <input type="text" id="inp-captcha" class="text-input" required />
-          </div>
-        </div>
-
-        <div class="login-actions">
-          <button type="submit" class="btn-action btn-blue">Sign In</button>
-          <button type="button" class="btn-action btn-orange" onclick="resetForm()">Reset</button>
-        </div>
-      </form>
-    </div>
-
-    <div class="login-footer-bar">
-      Copyright Himalayan State Technical University, Dehradun<br />
-      Technical Helpline : Mobile:+91-9800000000, Email ID: helpdesk@hstu.ac.in
-    </div>
-  </div>
-
-  <!-- PORTAL SCREEN -->
-  <div id="portal-screen">
-    <header class="ums-header">
-      <div class="ums-brand">
-        <div class="ums-logo-sm">HSTU</div>
-        <div class="ums-title-wrap">
-          <h2>University Management System</h2>
-          <p>Himalayan State Technical University</p>
-          <div class="ums-user-thumb" id="header-avatar" onclick="toggleProfileDrawer()">SS</div>
-        </div>
-      </div>
-      <button class="menu-toggle-btn" onclick="toggleNavyMenu()">☰</button>
-    </header>
-
-    <nav class="navy-menu-drawer" id="navy-menu">
-      <div class="menu-row"><button class="menu-btn gold-bar" onclick="openPage('dashboard')">🧭 DASHBOARD</button></div>
-      <div class="menu-row">
-        <button class="menu-btn" onclick="toggleSub('sub-master')"><span>🏛️ MASTER</span> <span>+</span></button>
-        <div class="sub-list" id="sub-master">
-          <button onclick="openPage('dashboard')">Student Academic Profile</button>
-          <button onclick="openPage('admin-records')" id="admin-menu-link" style="display:none;">Manage All Students (Admin)</button>
-        </div>
-      </div>
-      <div class="menu-row"><button class="menu-btn" onclick="openPage('grievance')">✉️ GRIEVANCE</button></div>
-      <div class="menu-row">
-        <button class="menu-btn gold-bar" onclick="toggleSub('sub-trans')"><span>📈 TRANSACTIONS</span> <span>+</span></button>
-        <div class="sub-list" id="sub-trans">
-          <button onclick="openPage('fees')">Registration Online Payment Fees</button>
-          <button onclick="openPage('result')">Result</button>
-        </div>
-      </div>
-      <div class="menu-row">
-        <button class="menu-btn gold-bar" onclick="toggleSub('sub-report')"><span>📋 REPORT</span> <span>+</span></button>
-        <div class="sub-list" id="sub-report">
-          <button onclick="openPage('attendance')">View Attendance</button>
-          <button onclick="openPage('material')">Study Material</button>
-        </div>
-      </div>
-    </nav>
-
-    <aside class="profile-drawer" id="profile-drawer">
-      <div class="profile-drawer-top">
-        <h4 id="drawer-name">SURAT SINGH</h4>
-        <span id="drawer-role">STUDENT</span>
-        <small>Last Login : 03/12/2026</small>
-      </div>
-      <button class="profile-drawer-item" onclick="openPage('dashboard'); toggleProfileDrawer();">👤 Profile</button>
-      <button class="profile-drawer-item" style="color:#dc2626;font-weight:600;" onclick="signOut()">🚪 Sign Out</button>
-    </aside>
-
-    <main class="ums-content" id="ums-viewport"></main>
-
-    <footer class="ums-footer">Copyright Himalayan State Technical University, Dehradun</footer>
-  </div>
-
-  <div class="modal-overlay" id="grievance-modal">
-    <div class="modal-box">
-      <h3 style="margin-bottom:12px;color:var(--navy-main);">Lodge New Grievance</h3>
-      <div class="field-group"><label>Category</label><input type="text" id="grv-cat" class="text-input" value="Result Query" /></div>
-      <div class="login-actions">
-        <button class="btn-action btn-blue" onclick="addGrievance()">Submit</button>
-        <button class="btn-action btn-orange" onclick="closeGrvModal()">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    let currentRole = "student";
-    let captchaText = "H3NOU";
-    let userProfile = { name: "SURAT SINGH", roll: "25134700009", course: "BCA (BCA )", college: "INSTITUTE OF TECHNOLOGY, GOPESHWAR [134]", admissionYear: "2025", duration: "3 Years" };
-    let grievanceRecords = [];
-
-    function refreshCaptcha() {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      let res = "";
-      for (let i = 0; i < 5; i++) res += chars.charAt(Math.floor(Math.random() * chars.length));
-      captchaText = res;
-      document.getElementById("captcha-code").innerText = res;
-    }
-
-    function togglePwd() {
-      const el = document.getElementById("inp-pwd");
-      el.type = el.type === "password" ? "text" : "password";
-    }
-
-    function setLoginRole(role) {
-      currentRole = role;
-      document.getElementById("pill-student").classList.toggle("active", role === "student");
-      document.getElementById("pill-admin").classList.toggle("active", role === "admin");
-      document.getElementById("login-role-title").innerText = role === "student" ? "Student Login" : "Admin Login";
-    }
-
-    function resetForm() { document.getElementById("ums-login-form").reset(); refreshCaptcha(); }
-
-    function processLogin(e) {
-      e.preventDefault();
-      const uid = document.getElementById("inp-userid").value.trim();
-      const cap = document.getElementById("inp-captcha").value.trim().toUpperCase();
-
-      if (cap !== captchaText) { alert("Invalid Captcha!"); refreshCaptcha(); return; }
-
-      if (currentRole === "admin") {
-        userProfile.name = "ADMIN CONTROLLER";
-        userProfile.roll = uid || "ADMIN-01";
-        document.getElementById("drawer-name").innerText = "ADMIN CONTROLLER";
-        document.getElementById("drawer-role").innerText = "ADMINISTRATOR";
-        document.getElementById("header-avatar").innerText = "AD";
-        document.getElementById("admin-menu-link").style.display = "block";
-      } else {
-        userProfile.name = "SURAT SINGH";
-        userProfile.roll = uid || "25134700009";
-        document.getElementById("drawer-name").innerText = "SURAT SINGH";
-        document.getEle
