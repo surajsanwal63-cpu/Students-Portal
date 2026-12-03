@@ -1,13 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CampusConnect | Student Academic Portal</title>
+  <title>CampusConnect | Student & Admin Portal</title>
   <style>
     :root {
       --primary: #1e3a8a;
       --primary-light: #2563eb;
+      --admin-color: #7c2d12;
+      --admin-light: #c2410c;
       --accent: #f59e0b;
       --bg: #f1f5f9;
       --card: #ffffff;
@@ -31,7 +34,7 @@
       flex-direction: column;
     }
 
-    /* ================= AUTH SCREEN WITH CAMPUS PHOTO ================= */
+    /* AUTH SCREEN */
     #auth-screen {
       min-height: 100vh;
       display: flex;
@@ -39,13 +42,12 @@
       justify-content: center;
       align-items: center;
       padding: 20px;
-      background: linear-gradient(rgba(15, 23, 42, 0.68), rgba(30, 58, 138, 0.78)),
-                  url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(30, 58, 138, 0.8)),
+                  url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
     }
 
     .auth-card {
       background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
       width: 100%;
       max-width: 420px;
       border-radius: 18px;
@@ -55,43 +57,47 @@
 
     .card-banner-img {
       width: 100%;
-      height: 140px;
+      height: 130px;
       object-fit: cover;
       display: block;
     }
 
     .auth-body {
       padding: 24px 26px 28px;
-      position: relative;
     }
 
-    .logo-badge {
-      width: 60px;
-      height: 60px;
-      background: var(--primary);
-      color: white;
-      border-radius: 50%;
-      border: 4px solid white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      margin: -54px auto 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    }
-
-    .auth-card h1 {
-      text-align: center;
-      font-size: 1.4rem;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .auth-card p.sub {
-      text-align: center;
-      font-size: 0.86rem;
-      color: var(--muted);
+    .role-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
       margin-bottom: 20px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .role-btn {
+      background: transparent;
+      border: none;
+      padding: 9px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border-radius: 8px;
+      color: var(--muted);
+      transition: 0.2s;
+    }
+
+    .role-btn.active-student {
+      background: white;
+      color: var(--primary);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .role-btn.active-admin {
+      background: white;
+      color: var(--admin-light);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     }
 
     .form-group {
@@ -113,17 +119,11 @@
       border-radius: 8px;
       font-size: 0.94rem;
       outline: none;
-      transition: 0.2s;
       background: #fff;
     }
 
-    .form-control:focus {
-      border-color: var(--primary-light);
-    }
-
-    .btn-primary {
+    .btn-submit {
       width: 100%;
-      background: var(--primary-light);
       color: white;
       border: none;
       padding: 12px;
@@ -132,22 +132,17 @@
       font-weight: 600;
       cursor: pointer;
       margin-top: 6px;
-      transition: background 0.2s;
+      transition: 0.2s;
     }
 
-    .btn-primary:hover {
-      background: var(--primary);
-    }
+    .btn-student { background: var(--primary-light); }
+    .btn-student:hover { background: var(--primary); }
 
-    .helper-note {
-      margin-top: 14px;
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
+    .btn-admin { background: var(--admin-light); }
+    .btn-admin:hover { background: var(--admin-color); }
 
-    /* ================= PORTAL LAYOUT ================= */
-    #app-screen {
+    /* APP LAYOUT */
+    #app-screen, #admin-screen {
       display: none;
       flex-direction: column;
       min-height: 100vh;
@@ -163,40 +158,15 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .navbar.admin-nav {
+      background: var(--admin-color);
     }
 
     .nav-brand {
       font-weight: 700;
       font-size: 1.1rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .nav-tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      background: #172554;
-      padding: 10px 16px;
-    }
-
-    .tab-btn {
-      background: transparent;
-      color: #cbd5e1;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .tab-btn.active {
-      background: var(--primary-light);
-      color: white;
     }
 
     .logout-btn {
@@ -226,54 +196,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
     }
 
-    .welcome-card h2 {
-      font-size: 1.4rem;
-      margin-bottom: 4px;
-    }
-
-    .welcome-card p {
-      font-size: 0.9rem;
-      opacity: 0.9;
-    }
-
-    .id-pill {
-      background: rgba(255,255,255,0.2);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .grid-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .stat-card {
-      background: white;
-      padding: 18px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    }
-
-    .stat-card small {
-      color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 600;
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    .stat-card h3 {
-      font-size: 1.4rem;
-      color: var(--primary);
+    .admin-banner {
+      background: linear-gradient(120deg, #7c2d12, #ea580c);
     }
 
     .panel {
@@ -281,6 +207,7 @@
       border-radius: 12px;
       padding: 20px;
       border: 1px solid var(--border);
+      margin-bottom: 16px;
     }
 
     .panel h3 {
@@ -288,46 +215,10 @@
       font-size: 1.1rem;
     }
 
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 480px;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 12px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.9rem;
-    }
-
-    th {
-      background: #f8fafc;
-      color: #475569;
-    }
-
-    .tag {
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-
-    .tag-green { background: #dcfce7; color: #166534; }
-    .tag-amber { background: #fef3c7; color: #92400e; }
-
-    .notice-item {
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .notice-item:last-child { border-bottom: none; }
-    .notice-item span { font-size: 0.78rem; color: var(--muted); }
-    .notice-item p { font-weight: 500; margin-top: 3px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 480px; }
+    th, td { text-align: left; padding: 12px; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    th { background: #f8fafc; color: #475569; }
 
     footer {
       text-align: center;
@@ -341,162 +232,137 @@
 </head>
 <body>
 
-  <!-- 1. LOGIN SCREEN -->
+  <!-- LOGIN SCREEN WITH TAB SWITCHER -->
   <div id="auth-screen">
     <div class="auth-card">
-      <img 
-        src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80" 
-        alt="University Campus" 
-        class="card-banner-img" 
-      />
+      <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80" alt="Campus" class="card-banner-img" />
       <div class="auth-body">
-        <div class="logo-badge">🎓</div>
-        <h1>CampusConnect Portal</h1>
-        <p class="sub">Sign in with your details to access your dashboard</p>
+        
+        <div class="role-switch">
+          <button class="role-btn active-student" id="btn-st-tab" onclick="switchRole('student')">Student Portal</button>
+          <button class="role-btn" id="btn-ad-tab" onclick="switchRole('admin')">Admin Panel</button>
+        </div>
 
-        <form id="login-form">
+        <!-- Student Form -->
+        <form id="student-form" onsubmit="handleStudentLogin(event)">
+          <h2 style="font-size: 1.25rem; margin-bottom: 14px; color: var(--primary);">Student Login</h2>
           <div class="form-group">
-            <label>Your Full Name</label>
-            <input type="text" id="inp-name" class="form-control" placeholder="Apna naam likhein" required />
+            <label>Full Name</label>
+            <input type="text" id="s-name" class="form-control" placeholder=" Apna naam likhein" required />
           </div>
-
           <div class="form-group">
             <label>Student ID / Roll No.</label>
-            <input type="text" id="inp-id" class="form-control" placeholder="Koi bhi ID number daalein" required />
+            <input type="text" id="s-id" class="form-control" placeholder=" Roll Number" required />
           </div>
-
-          <div class="form-group">
-            <label>Course / Branch</label>
-            <select id="inp-course" class="form-control">
-              <option value="B.Sc. Computer Science">B.Sc. Computer Science</option>
-              <option value="BCA (Computer Applications)">BCA (Computer Applications)</option>
-              <option value="B.Tech CSE">B.Tech CSE</option>
-              <option value="B.Com / BBA">B.Com / BBA</option>
-            </select>
-          </div>
-
-          <button type="submit" class="btn-primary">Enter Student Portal →</button>
+          <button type="submit" class="btn-submit btn-student">Login as Student →</button>
         </form>
-        <p class="helper-note">Jo details aap upar bharoge, wahi dashboard par show hongi.</p>
+
+        <!-- Admin Form -->
+        <form id="admin-form" style="display: none;" onsubmit="handleAdminLogin(event)">
+          <h2 style="font-size: 1.25rem; margin-bottom: 14px; color: var(--admin-light);">Admin Login</h2>
+          <div class="form-group">
+            <label>Admin Username</label>
+            <input type="text" id="a-user" class="form-control" placeholder="Admin ID (e.g. admin)" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="a-pass" class="form-control" placeholder="Password" required />
+          </div>
+          <button type="submit" class="btn-submit btn-admin">Login as Admin →</button>
+        </form>
+
       </div>
     </div>
   </div>
 
-  <!-- 2. MAIN DASHBOARD -->
+  <!-- STUDENT DASHBOARD -->
   <div id="app-screen">
     <header class="navbar">
-      <div class="nav-brand">🎓 CampusConnect</div>
+      <div class="nav-brand">🎓 CampusConnect (Student)</div>
       <button class="logout-btn" onclick="logout()">Logout</button>
     </header>
-
-    <div class="nav-tabs">
-      <button class="tab-btn active" onclick="showTab('overview', this)">Overview</button>
-      <button class="tab-btn" onclick="showTab('attendance', this)">Attendance</button>
-      <button class="tab-btn" onclick="showTab('notes', this)">Study Material</button>
-      <button class="tab-btn" onclick="showTab('notices', this)">Notices</button>
-    </div>
-
     <main class="container">
       <div class="welcome-card">
         <div>
-          <h2 id="disp-name">Welcome, Student</h2>
-          <p id="disp-course">Course Name</p>
+          <h2 id="disp-s-name">Welcome</h2>
+          <p>Student Academic Dashboard</p>
         </div>
-        <div class="id-pill" id="disp-id">ID: 0000</div>
+        <div id="disp-s-id" style="background:rgba(255,255,255,0.2);padding:6px 12px;border-radius:6px;font-size:0.85rem;"></div>
       </div>
-
-      <div id="tab-content"></div>
+      <div class="panel">
+        <h3>My Overview & Attendance</h3>
+        <p>Overall Attendance: <strong>86.4%</strong></p>
+        <p style="margin-top: 6px;">Fee Status: <span style="color:#16a34a;font-weight:600;">Cleared</span></p>
+      </div>
     </main>
+    <footer>CampusConnect Portal • 2026</footer>
+  </div>
 
-    <footer>
-      CampusConnect Student Portal • Academic Session 2026–27
-    </footer>
+  <!-- ADMIN DASHBOARD -->
+  <div id="admin-screen">
+    <header class="navbar admin-nav">
+      <div class="nav-brand">⚙️ CampusConnect (Admin Control Panel)</div>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </header>
+    <main class="container">
+      <div class="welcome-card admin-banner">
+        <div>
+          <h2>Admin Dashboard</h2>
+          <p>Manage college system, students & notices</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.2);padding:6px 12px;border-radius:6px;font-size:0.85rem;">Role: Administrator</div>
+      </div>
+      <div class="panel">
+        <h3>Registered Students Control</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Student Name</th><th>Roll No.</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>Rahul Sharma</td><td>25134700001</td><td><span style="color:#16a34a;">Active</span></td><td><button style="padding:4px 8px;background:#ef4444;color:#fff;border:none;border-radius:4px;cursor:pointer;">Remove</button></td></tr>
+              <tr><td>Ankit Rawat</td><td>25134700002</td><td><span style="color:#16a34a;">Active</span></td><td><button style="padding:4px 8px;background:#ef4444;color:#fff;border:none;border-radius:4px;cursor:pointer;">Remove</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+    <footer>Admin Control Panel • 2026</footer>
   </div>
 
   <script>
-    let user = { name: "", id: "", course: "" };
-
-    document.getElementById("login-form").addEventListener("submit", function (e) {
-      e.preventDefault();
-      user.name = document.getElementById("inp-name").value.trim();
-      user.id = document.getElementById("inp-id").value.trim();
-      user.course = document.getElementById("inp-course").value;
-
-      document.getElementById("disp-name").innerText = "Welcome, " + user.name;
-      document.getElementById("disp-course").innerText = user.course;
-      document.getElementById("disp-id").innerText = "ID: " + user.id;
-
-      document.getElementById("auth-screen").style.display = "none";
-      document.getElementById("app-screen").style.display = "flex";
-      showTab("overview", document.querySelector(".tab-btn"));
-    });
-
-    function logout() {
-      document.getElementById("app-screen").style.display = "none";
-      document.getElementById("auth-screen").style.display = "flex";
-      document.getElementById("login-form").reset();
+    function switchRole(role) {
+      if (role === 'student') {
+        document.getElementById('student-form').style.display = 'block';
+        document.getElementById('admin-form').style.display = 'none';
+        document.getElementById('btn-st-tab').className = 'role-btn active-student';
+        document.getElementById('btn-ad-tab').className = 'role-btn';
+      } else {
+        document.getElementById('student-form').style.display = 'none';
+        document.getElementById('admin-form').style.display = 'block';
+        document.getElementById('btn-ad-tab').className = 'role-btn active-admin';
+        document.getElementById('btn-st-tab').className = 'role-btn';
+      }
     }
 
-    function showTab(tab, btn) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
+    function handleStudentLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById('s-name').value;
+      const id = document.getElementById('s-id').value;
+      document.getElementById('disp-s-name').innerText = "Welcome, " + name;
+      document.getElementById('disp-s-id').innerText = "ID: " + id;
+      document.getElementById('auth-screen').style.display = 'none';
+      document.getElementById('app-screen').style.display = 'flex';
+    }
 
-      const content = document.getElementById("tab-content");
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      document.getElementById('auth-screen').style.display = 'none';
+      document.getElementById('admin-screen').style.display = 'flex';
+    }
 
-      if (tab === "overview") {
-        content.innerHTML = `
-          <div class="grid-cards">
-            <div class="stat-card"><small>Overall Attendance</small><h3>84.5%</h3></div>
-            <div class="stat-card"><small>Current CGPA</small><h3>8.60</h3></div>
-            <div class="stat-card"><small>Fee Status</small><h3 style="color:#16a34a;">Cleared</h3></div>
-            <div class="stat-card"><small>Active Subjects</small><h3>5 Courses</h3></div>
-          </div>
-          <div class="panel">
-            <h3>Recent Announcements</h3>
-            <div class="notice-item"><span>01 Dec 2026</span><p>Practical lab submissions are open till 12th December.</p></div>
-            <div class="notice-item"><span>26 Nov 2026</span><p>Mid-term internal assessment marks have been updated.</p></div>
-          </div>
-        `;
-      } else if (tab === "attendance") {
-        content.innerHTML = `
-          <div class="panel">
-            <h3>Subject-wise Attendance</h3>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Subject</th><th>Classes Held</th><th>Attended</th><th>Status</th></tr></thead>
-                <tbody>
-                  <tr><td>Data Structures</td><td>40</td><td>35</td><td><span class="tag tag-green">87.5%</span></td></tr>
-                  <tr><td>Web Technology</td><td>36</td><td>31</td><td><span class="tag tag-green">86.1%</span></td></tr>
-                  <tr><td>Database Systems</td><td>38</td><td>28</td><td><span class="tag tag-amber">73.6%</span></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `;
-      } else if (tab === "notes") {
-        content.innerHTML = `
-          <div class="panel">
-            <h3>Available Study Notes</h3>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Topic</th><th>Format</th><th>Action</th></tr></thead>
-                <tbody>
-                  <tr><td>C Programming & Data Structures Lab Manual</td><td>PDF</td><td><button class="btn-primary" style="padding:6px 12px;font-size:0.8rem;" onclick="alert('Sample file ready!')">Download</button></td></tr>
-                  <tr><td>HTML, CSS & JavaScript Complete Guide</td><td>PDF</td><td><button class="btn-primary" style="padding:6px 12px;font-size:0.8rem;" onclick="alert('Sample file ready!')">Download</button></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `;
-      } else if (tab === "notices") {
-        content.innerHTML = `
-          <div class="panel">
-            <h3>Campus Notice Board</h3>
-            <div class="notice-item"><span>01 Dec 2026</span><p>Winter vacation schedule and exam dates released.</p></div>
-            <div class="notice-item"><span>20 Nov 2026</span><p>Library book renewal window open for all semester students.</p></div>
-          </div>
-        `;
-      }
+    function logout() {
+      document.getElementById('app-screen').style.display = 'none';
+      document.getElementById('admin-screen').style.display = 'none';
+      document.getElementById('auth-screen').style.display = 'flex';
     }
   </script>
 </body>
