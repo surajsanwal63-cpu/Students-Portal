@@ -1,173 +1,780 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Campus Management System | Academic Portal</title>
+  <title>University Management System | Academic Portal</title>
   <style>
     :root {
-      --primary: #0f172a;
-      --primary-light: #2563eb;
-      --admin-color: #991b1b;
-      --admin-light: #dc2626;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #cbd5e1;
+      --navy-dark: #031d38;
+      --navy-main: #073763;
+      --gold-accent: #d9a520;
+      --sky-blue: #1ea7fd;
+      --rust-orange: #c86428;
+      --bg-mint: #eef5f9;
+      --white: #ffffff;
+      --text-dark: #1f2937;
+      --text-muted: #6b7280;
+      --border-light: #d1d5db;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
-      background: var(--bg);
-      color: var(--text);
+      background-color: var(--bg-mint);
+      color: var(--text-dark);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    /* LOGIN SCREEN */
-    #auth-screen {
-      min-height: 100vh;
+    /* ================= 1. LOGIN SCREEN (EXACT UMS STRUCTURE) ================= */
+    #login-screen {
       display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(30, 58, 138, 0.85)),
-                  url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      flex-direction: column;
+      min-height: 100vh;
+      background: #ffffff;
     }
 
-    .auth-card {
-      background: rgba(255, 255, 255, 0.98);
+    .login-hero {
+      position: relative;
+      height: 290px;
+      background: linear-gradient(180deg, rgba(2, 119, 189, 0.85) 0%, rgba(3, 169, 244, 0.45) 55%, rgba(0, 0, 0, 0.25) 100%),
+                  url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 24px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .uni-logo-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #dc2626;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--navy-main);
+      font-size: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      margin-bottom: 10px;
+    }
+
+    .login-hero h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      max-width: 520px;
+      padding: 0 16px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      line-height: 1.35;
+    }
+
+    .login-box {
       width: 100%;
       max-width: 440px;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      margin: 0 auto;
+      padding: 20px 22px 30px;
+      flex: 1;
     }
 
-    .auth-banner {
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .auth-body {
-      padding: 28px 30px;
-    }
-
-    .role-switcher {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .role-pills {
+      display: flex;
+      justify-content: center;
       gap: 10px;
-      margin-bottom: 24px;
-      background: #e2e8f0;
-      padding: 5px;
-      border-radius: 10px;
+      margin-bottom: 14px;
     }
 
-    .role-tab {
-      background: transparent;
-      border: none;
-      padding: 10px;
+    .role-pill-btn {
+      padding: 6px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--sky-blue);
+      background: #fff;
+      color: var(--sky-blue);
+      font-size: 0.82rem;
       font-weight: 600;
-      font-size: 0.9rem;
       cursor: pointer;
-      border-radius: 8px;
-      color: var(--muted);
-      transition: all 0.2s ease;
     }
 
-    .role-tab.active-student {
-      background: white;
-      color: var(--primary-light);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    .role-pill-btn.active {
+      background: var(--sky-blue);
+      color: #fff;
     }
 
-    .role-tab.active-admin {
-      background: white;
-      color: var(--admin-light);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    .login-heading {
+      text-align: center;
+      color: var(--sky-blue);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 18px;
     }
 
-    .form-group {
-      margin-bottom: 16px;
+    .field-group {
+      margin-bottom: 15px;
     }
 
-    .form-group label {
+    .field-group label {
       display: block;
       font-size: 0.85rem;
+      color: #374151;
       font-weight: 600;
       margin-bottom: 6px;
-      color: #334155;
     }
 
-    .form-control {
+    .input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .text-input {
       width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
+      padding: 11px 12px;
+      border: 1px solid var(--border-light);
+      border-radius: 5px;
       font-size: 0.95rem;
       outline: none;
       background: #fff;
     }
 
-    .form-control:focus {
-      border-color: var(--primary-light);
+    .text-input:focus {
+      border-color: var(--sky-blue);
     }
 
-    .btn-login {
-      width: 100%;
-      color: white;
+    .eye-toggle {
+      position: absolute;
+      right: 12px;
+      cursor: pointer;
+      color: #6b7280;
+      user-select: none;
+      font-size: 1.05rem;
+    }
+
+    .captcha-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 22px;
+    }
+
+    .captcha-img {
+      height: 42px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      background: repeating-linear-gradient(0deg, #f8fafc, #f8fafc 6px, #e2e8f0 6px, #e2e8f0 7px),
+                  repeating-linear-gradient(90deg, #f8fafc, #f8fafc 10px, #e2e8f0 10px, #e2e8f0 11px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Courier New', monospace;
+      font-size: 1.3rem;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 3px;
+      color: #111827;
+      user-select: none;
+    }
+
+    .captcha-refresh {
+      background: none;
       border: none;
-      padding: 13px;
-      border-radius: 8px;
-      font-size: 1rem;
+      color: #0284c7;
+      font-size: 1.3rem;
+      cursor: pointer;
+      padding: 8px 4px;
+    }
+
+    .login-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .btn-action {
+      padding: 11px;
+      border: none;
+      border-radius: 5px;
+      color: #fff;
+      font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
-      margin-top: 8px;
     }
 
-    .btn-student-login { background: var(--primary-light); }
-    .btn-admin-login { background: var(--admin-light); }
+    .btn-blue { background-color: var(--sky-blue); }
+    .btn-orange { background-color: var(--rust-orange); }
 
-    /* SCREENS */
-    #app-screen, #admin-screen {
+    .login-footer-bar {
+      background: #7c6f64;
+      color: #ffffff;
+      text-align: center;
+      padding: 12px 10px;
+      font-size: 0.76rem;
+      line-height: 1.5;
+      margin-top: auto;
+    }
+
+    /* ================= 2. UMS PORTAL SHELL ================= */
+    #portal-screen {
       display: none;
       flex-direction: column;
       min-height: 100vh;
     }
 
-    .navbar {
-      background: var(--primary);
-      color: white;
-      padding: 16px 24px;
+    .ums-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .ums-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ums-logo-sm {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #dc2626;
+      background: var(--navy-main);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .ums-title-wrap h2 {
+      font-size: 0.9rem;
+      color: var(--navy-main);
+      font-weight: 700;
+    }
+
+    .ums-title-wrap p {
+      font-size: 0.74rem;
+      color: #9a7b1c;
+      font-weight: 600;
+    }
+
+    .ums-user-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--navy-main);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 4px;
+      cursor: pointer;
+      border: 1.5px solid var(--gold-accent);
+    }
+
+    .menu-toggle-btn {
+      background: none;
+      border: none;
+      font-size: 1.65rem;
+      color: #374151;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    /* ================= LEFT/CENTER NAVY ACCORDION MENU ================= */
+    .navy-menu-drawer {
+      display: none;
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 440px;
+      background: var(--navy-main);
+      color: #ffffff;
+      z-index: 55;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      max-height: calc(100vh - 90px);
+      overflow-y: auto;
+    }
+
+    .navy-menu-drawer.open {
+      display: block;
+    }
+
+    .menu-row {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .menu-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      color: #ffffff;
+      padding: 14px 18px;
+      text-align: left;
+      font-size: 0.9rem;
+      font-weight: 600;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      position: sticky;
+      cursor: pointer;
+    }
+
+    .menu-btn.gold-bar {
+      background-color: var(--gold-accent);
+      color: #ffffff;
+    }
+
+    .sub-list {
+      display: none;
+      background: #ffffff;
+    }
+
+    .sub-list.open {
+      display: block;
+    }
+
+    .sub-list button {
+      width: 100%;
+      background: #ffffff;
+      border: none;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 12px 20px;
+      text-align: left;
+      font-size: 0.86rem;
+      color: #1f2937;
+      cursor: pointer;
+    }
+
+    .sub-list button:hover {
+      background: #f1f5f9;
+      color: var(--navy-main);
+      font-weight: 600;
+    }
+
+    /* ================= RIGHT PROFILE SIDEBAR (SCREENSHOT 5) ================= */
+    .profile-drawer {
+      display: none;
+      position: fixed;
       top: 0;
-      z-index: 50;
+      right: 0;
+      width: 270px;
+      height: 100vh;
+      background: #ffffff;
+      z-index: 70;
+      box-shadow: -5px 0 25px rgba(0, 0, 0, 0.25);
+      flex-direction: column;
     }
 
-    .navbar.admin-navbar {
-      background: var(--admin-color);
-    }
-
-    .nav-brand {
-      font-weight: 700;
-      font-size: 1.15rem;
-    }
-
-    .nav-tabs-bar {
+    .profile-drawer.open {
       display: flex;
+    }
+
+    .profile-drawer-top {
+      background: #e5e7eb;
+      padding: 20px 16px;
+      border-bottom: 1px solid #d1d5db;
+    }
+
+    .profile-drawer-top h4 {
+      font-size: 0.95rem;
+      color: #111827;
+      margin-bottom: 3px;
+    }
+
+    .profile-drawer-top span {
+      display: block;
+      font-size: 0.78rem;
+      color: #6b7280;
+      font-weight: 600;
+    }
+
+    .profile-drawer-top small {
+      display: block;
+      font-size: 0.74rem;
+      color: #4b5563;
+      margin-top: 6px;
+    }
+
+    .profile-drawer-item {
+      padding: 14px 16px;
+      border-bottom: 1px solid #e5e7eb;
+      background: #f9fafb;
+      border: none;
+      text-align: left;
+      font-size: 0.9rem;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* ================= MAIN CONTAINER & DASHBOARD CARDS ================= */
+    .ums-content {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px 14px 36px;
+      flex: 1;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 14px;
+    }
+
+    .student-card-shell {
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .student-hero-navy {
+      background: linear-gradient(180deg, #073763 0%, #02182e 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 28px 16px;
+    }
+
+    .big-avatar {
+      width: 102px;
+      height: 102px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.25);
+      margin: 0 auto 14px;
+      background: #1d4ed8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      font-weight: 700;
+    }
+
+    .student-hero-navy p {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+
+    .student-hero-navy h3 {
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .degree-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .detail-cards-wrap {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .detail-box {
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #ffffff;
+    }
+
+    .icon-square {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .ic-pink { background: #d946ef; }
+    .ic-green { background: #10b981; }
+    .ic-amber { background: #f59e0b; }
+    .ic-red { background: #ef4444; }
+    .ic-cyan { background: #06b6d4; }
+
+    .detail-text small {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .detail-text strong {
+      font-size: 0.94rem;
+      color: #111827;
+      line-height: 1.35;
+    }
+
+    /* ================= GRIEVANCE & DATA TABLES (SCREENSHOT 4) ================= */
+    .crumb-bar {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .crumb-bar span {
+      color: #0284c7;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .top-right-action {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+
+    .btn-raise {
+      background: var(--navy-main);
+      color: #ffffff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .dashed-panel {
+      background: #ffffff;
+      border: 1px dashed #9ca3af;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .table-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
-      background
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+    }
+
+    th {
+      background: #fef3c7;
+      color: #1f2937;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 0.84rem;
+      border-bottom: 1.5px solid #9ca3af;
+    }
+
+    td {
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .ums-footer {
+      background: #ffffff;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+      padding: 12px;
+      font-size: 0.76rem;
+      color: #374151;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 80;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.show { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 8px;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. LOGIN PAGE ==================== -->
+  <div id="login-screen">
+    <div class="login-hero">
+      <div class="uni-logo-circle">HSTU</div>
+      <h1>Himalayan State Technical University, Dehradun</h1>
+    </div>
+
+    <div class="login-box">
+      <div class="role-pills">
+        <button type="button" class="role-pill-btn active" id="pill-student" onclick="setLoginRole('student')">Student Login</button>
+        <button type="button" class="role-pill-btn" id="pill-admin" onclick="setLoginRole('admin')">Admin Login</button>
+      </div>
+
+      <div class="login-heading" id="login-role-title">Student Login</div>
+
+      <form id="ums-login-form" onsubmit="processLogin(event)">
+        <div class="field-group">
+          <label for="inp-userid">User ID</label>
+          <input type="text" id="inp-userid" class="text-input" placeholder="Enter User ID / Roll Number" required />
+        </div>
+
+        <div class="field-group">
+          <label for="inp-pwd">Password</label>
+          <div class="input-box">
+            <input type="password" id="inp-pwd" class="text-input" placeholder="Enter Password" required />
+            <span class="eye-toggle" onclick="togglePwd()">👁️</span>
+          </div>
+        </div>
+
+        <div class="captcha-grid">
+          <div>
+            <label style="font-size:0.82rem;font-weight:600;display:block;margin-bottom:5px;">Captcha</label>
+            <div class="captcha-img" id="captcha-code">H3NOU</div>
+          </div>
+          <button type="button" class="captcha-refresh" title="Refresh Captcha" onclick="refreshCaptcha()">↻</button>
+          <div>
+            <label for="inp-captcha" style="font-size:0.82rem;font-weight:600;display:block;margin-bottom:5px;">Enter Captcha</label>
+            <input type="text" id="inp-captcha" class="text-input" placeholder="" required />
+          </div>
+        </div>
+
+        <div class="login-actions">
+          <button type="submit" class="btn-action btn-blue">Sign In</button>
+          <button type="button" class="btn-action btn-orange" onclick="resetForm()">Reset</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="login-footer-bar">
+      Copyright Himalayan State Technical University, Dehradun<br />
+      Technical Helpline : Mobile:+91-9800000000, Email ID: helpdesk@hstu.ac.in
+    </div>
+  </div>
+
+  <!-- ==================== 2. PORTAL SHELL ==================== -->
+  <div id="portal-screen">
+    <header class="ums-header">
+      <div class="ums-brand">
+        <div class="ums-logo-sm">HSTU</div>
+        <div class="ums-title-wrap">
+          <h2>University Management System</h2>
+          <p>Himalayan State Technical University</p>
+          <div class="ums-user-thumb" id="header-avatar" onclick="toggleProfileDrawer()" title="Profile">SS</div>
+        </div>
+      </div>
+      <button class="menu-toggle-btn" onclick="toggleNavyMenu()">☰</button>
+    </header>
+
+    <!-- Navy Blue & Gold Accordion Navigation -->
+    <nav class="navy-menu-drawer" id="navy-menu">
+      <div class="menu-row">
+        <button class="menu-btn gold-bar" onclick="openPage('dashboard')">🧭 DASHBOARD</button>
+      </div>
+      <div class="menu-row">
+        <button class="menu-btn" onclick="toggleSub('sub-master')"><span>🏛️ MASTER</span> <span>+</span></button>
+        <div class="sub-list" id="sub-master">
+          <button onclick="openPage('dashboard')">Student Academic Profile</button>
+          <button onclick="openPage('admin-records')" id="admin-menu-link" style="display:none;">Manage All Students (Admin)</button>
+        </div>
+      </div>
+      <div class="menu-row">
+        <button class="menu-btn" onclick="openPage('grievance')">✉️ GRIEVANCE</button>
+      </div>
+      <div class="menu-row">
+        <button class="menu-btn gold-bar" onclick="toggleSub('sub-trans')"><span>📈 TRANSACTIONS</span> <span>+</span></button>
+        <div class="sub-list" id="sub-trans">
+          <button onclick="openPage('exam-form')">Regular Examination Form</button>
+          <button onclick="openPage('fees')">Registration Online Payment Fees</button>
+          <button onclick="openPage('papers')">Old Question Paper Download</button>
+          <button onclick="openPage('result')">Result</button>
+        </div>
+      </div>
+      <div class="menu-row">
+        <button class="menu-btn gold-bar" onclick="toggleSub('sub-report')"><span>📋 REPORT</span> <span>+</span></button>
+        <div class="sub-list" id="sub-report">
+          <button onclick="openPage('circular')">View Circular</button>
+          <button onclick="openPage('attendance')">View Attendance</button>
+          <button onclick="openPage('material')">Model Question Paper/Study Material</button>
+          <button onclick="openPage('fees')">Registration Fees Details</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Right Profile Drawer (Screenshot 5) -->
+    <aside class="profile-drawer" id="profile-drawer">
+      <div class="profile-drawer-top">
+        <h4 id="drawer-name">SURAT SINGH</h4>
+        <span id="drawer-role">STUDENT</span>
+        <small>Last Login : 03/12/2026 at 5:05PM</small>
+        <div style="margin-top:8px;cursor:pointer;font-weight:700;" onclick="toggleProfileDrawer()">→</div>
+      </div>
+      <button class="profile-drawer-item" onclick="openPage('dashboard'); toggleProfileDrawer();">👤 Profile</button>
+      <button class="profile-drawer-item" style="color:#dc2626;font-weight:600;" onclick="signOut()">🚪 Sign Out</button>
+    </aside>
+
+    <!-- Dynamic Main Area -->
+    <main class="ums-content" id="ums-viewport"></main>
+
+    <footer class="ums-footer">
+      Copyright Himalayan State Technical University, Dehradun
+    </footer>
+  </div>
+
+  <!-- Grievance Modal -->
+  <div class="modal-overlay" id="grievance-modal">
+    <div class="modal-box">
+      <h3 style="margin-bottom:12px;color:var(--navy-main);">Lodge New Grievance</h3>
+      <div class="field-group">
+        <label>Grievance Category</label>
+        <select id="grv-cat" class="text-input">
+          <option>Examination / Result Query</option>
+          <option>Attendance Correction</option>
