@@ -1,439 +1,51 @@
-
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>University Management System | Academic Portal</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HSTU Portal</title>
   <style>
-    :root {
-      --navy-dark: #031d38;
-      --navy-main: #073763;
-      --gold-accent: #d9a520;
-      --sky-blue: #1ea7fd;
-      --rust-orange: #c86428;
-      --bg-mint: #eef5f9;
-      --white: #ffffff;
-      --text-dark: #1f2937;
-      --text-muted: #6b7280;
-      --border-light: #d1d5db;
+    body { font-family: Arial, sans-serif; background: #eef5f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+    .box { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 380px; text-align: center; }
+    h2 { color: #073763; margin-bottom: 20px; }
+    input, button { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+    button { background: #1ea7fd; color: white; border: none; font-weight: bold; cursor: pointer; }
+    button:hover { background: #0284c7; }
+  </style>
+</head>
+<body>
+
+  <div class="box" id="login-box">
+    <h2>HSTU Student Portal</h2>
+    <input type="text" id="uid" placeholder="Enter Roll Number / User ID">
+    <input type="password" id="pwd" placeholder="Enter Password">
+    <button onclick="login()">Sign In</button>
+  </div>
+
+  <div class="box" id="dash-box" style="display:none; text-align: left;">
+    <h2 id="wel">Welcome</h2>
+    <p><strong>Roll No:</strong> <span id="rno"></span></p>
+    <p><strong>College:</strong> INSTITUTE OF TECHNOLOGY, GOPESHWAR [134]</p>
+    <p><strong>Course:</strong> BCA (BCA)</p>
+    <button onclick="logout()">Sign Out</button>
+  </div>
+
+  <script>
+    function login() {
+      const id = document.getElementById('uid').value.trim();
+      if(!id) { alert("Please enter User ID"); return; }
+      document.getElementById('wel').innerText = "Welcome, SURAT SINGH";
+      document.getElementById('rno').innerText = id;
+      document.getElementById('login-box').style.display = 'none';
+      document.getElementById('dash-box').style.display = 'block';
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    function logout() {
+      document.getElementById('dash-box').style.display = 'none';
+      document.getElementById('login-box').style.display = 'block';
+      document.getElementById('uid').value = '';
+      document.getElementById('pwd').value = '';
     }
+  </script>
+</body>
+</html>
 
-    body {
-      background-color: var(--bg-mint);
-      color: var(--text-dark);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* LOGIN SCREEN */
-    #login-screen {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      background: #ffffff;
-    }
-
-    .login-hero {
-      position: relative;
-      height: 280px;
-      background: linear-gradient(180deg, rgba(2, 119, 189, 0.85) 0%, rgba(3, 169, 244, 0.45) 55%, rgba(0, 0, 0, 0.25) 100%),
-                  url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding-top: 24px;
-      text-align: center;
-      color: #ffffff;
-    }
-
-    .uni-logo-circle {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 3px solid #dc2626;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      color: var(--navy-main);
-      font-size: 14px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-      margin-bottom: 8px;
-    }
-
-    .login-hero h1 {
-      font-size: 1rem;
-      font-weight: 700;
-      max-width: 500px;
-      padding: 0 16px;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
-    }
-
-    .login-box {
-      width: 100%;
-      max-width: 440px;
-      margin: 0 auto;
-      padding: 20px 22px 30px;
-      flex: 1;
-    }
-
-    .role-pills {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .role-pill-btn {
-      padding: 6px 16px;
-      border-radius: 20px;
-      border: 1px solid var(--sky-blue);
-      background: #fff;
-      color: var(--sky-blue);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .role-pill-btn.active {
-      background: var(--sky-blue);
-      color: #fff;
-    }
-
-    .login-heading {
-      text-align: center;
-      color: var(--sky-blue);
-      font-size: 1.3rem;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-
-    .field-group {
-      margin-bottom: 16px;
-    }
-
-    .field-group label {
-      display: block;
-      font-size: 0.85rem;
-      color: #374151;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .input-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .text-input {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--border-light);
-      border-radius: 5px;
-      font-size: 0.95rem;
-      outline: none;
-      background: #fff;
-    }
-
-    .text-input:focus {
-      border-color: var(--sky-blue);
-    }
-
-    .eye-toggle {
-      position: absolute;
-      right: 12px;
-      cursor: pointer;
-      color: #6b7280;
-      user-select: none;
-      font-size: 1.05rem;
-    }
-
-    .login-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 24px;
-    }
-
-    .btn-action {
-      padding: 11px;
-      border: none;
-      border-radius: 5px;
-      color: #fff;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-blue { background-color: var(--sky-blue); }
-    .btn-orange { background-color: var(--rust-orange); }
-
-    .login-footer-bar {
-      background: #7c6f64;
-      color: #ffffff;
-      text-align: center;
-      padding: 12px 10px;
-      font-size: 0.76rem;
-      line-height: 1.5;
-      margin-top: auto;
-    }
-
-    /* PORTAL SHELL */
-    #portal-screen {
-      display: none;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
-    .ums-header {
-      background: #ffffff;
-      border-bottom: 1px solid #e5e7eb;
-      padding: 8px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 60;
-    }
-
-    .ums-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .ums-logo-sm {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 2px solid #dc2626;
-      background: var(--navy-main);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 11px;
-      flex-shrink: 0;
-    }
-
-    .ums-title-wrap h2 {
-      font-size: 0.9rem;
-      color: var(--navy-main);
-      font-weight: 700;
-    }
-
-    .ums-title-wrap p {
-      font-size: 0.74rem;
-      color: #9a7b1c;
-      font-weight: 600;
-    }
-
-    .ums-user-thumb {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--navy-main);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 4px;
-      cursor: pointer;
-      border: 1.5px solid var(--gold-accent);
-    }
-
-    .menu-toggle-btn {
-      background: none;
-      border: none;
-      font-size: 1.65rem;
-      color: #374151;
-      cursor: pointer;
-      padding: 4px;
-    }
-
-    /* NAVY ACCORDION MENU */
-    .navy-menu-drawer {
-      display: none;
-      position: fixed;
-      top: 76px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 92%;
-      max-width: 440px;
-      background: var(--navy-main);
-      color: #ffffff;
-      z-index: 55;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-      max-height: calc(100vh - 90px);
-      overflow-y: auto;
-    }
-
-    .navy-menu-drawer.open { display: block; }
-
-    .menu-row { border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
-
-    .menu-btn {
-      width: 100%;
-      background: none;
-      border: none;
-      color: #ffffff;
-      padding: 14px 18px;
-      text-align: left;
-      font-size: 0.9rem;
-      font-weight: 600;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-    }
-
-    .menu-btn.gold-bar { background-color: var(--gold-accent); color: #ffffff; }
-
-    .sub-list { display: none; background: #ffffff; }
-    .sub-list.open { display: block; }
-
-    .sub-list button {
-      width: 100%;
-      background: #ffffff;
-      border: none;
-      border-bottom: 1px solid #e5e7eb;
-      padding: 12px 20px;
-      text-align: left;
-      font-size: 0.86rem;
-      color: #1f2937;
-      cursor: pointer;
-    }
-    .sub-list button:hover { background: #f1f5f9; color: var(--navy-main); font-weight: 600; }
-
-    /* PROFILE SIDEBAR */
-    .profile-drawer {
-      display: none;
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: 270px;
-      height: 100vh;
-      background: #ffffff;
-      z-index: 70;
-      box-shadow: -5px 0 25px rgba(0, 0, 0, 0.25);
-      flex-direction: column;
-    }
-    .profile-drawer.open { display: flex; }
-
-    .profile-drawer-top {
-      background: #e5e7eb;
-      padding: 20px 16px;
-      border-bottom: 1px solid #d1d5db;
-    }
-    .profile-drawer-top h4 { font-size: 0.95rem; color: #111827; margin-bottom: 3px; }
-    .profile-drawer-top span { display: block; font-size: 0.78rem; color: #6b7280; font-weight: 600; }
-    .profile-drawer-top small { display: block; font-size: 0.74rem; color: #4b5563; margin-top: 6px; }
-
-    .profile-drawer-item {
-      padding: 14px 16px;
-      border-bottom: 1px solid #e5e7eb;
-      background: #f9fafb;
-      border: none;
-      text-align: left;
-      font-size: 0.9rem;
-      cursor: pointer;
-      width: 100%;
-    }
-
-    /* MAIN CONTENT */
-    .ums-content {
-      width: 100%;
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 16px 14px 36px;
-      flex: 1;
-    }
-
-    .section-title { font-size: 1.25rem; font-weight: 600; color: #1f2937; margin-bottom: 14px; }
-
-    .student-card-shell {
-      background: #ffffff;
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
-    }
-
-    .student-hero-navy {
-      background: linear-gradient(180deg, #073763 0%, #02182e 100%);
-      color: #ffffff;
-      text-align: center;
-      padding: 28px 16px;
-    }
-
-    .big-avatar {
-      width: 102px;
-      height: 102px;
-      border-radius: 50%;
-      border: 4px solid rgba(255, 255, 255, 0.25);
-      margin: 0 auto 14px;
-      background: #1d4ed8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.1rem;
-      font-weight: 700;
-    }
-
-    .student-hero-navy p { font-size: 0.84rem; color: #cbd5e1; margin-bottom: 4px; }
-    .student-hero-navy h3 { font-size: 1.35rem; letter-spacing: 0.5px; margin-bottom: 12px; }
-
-    .degree-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 6px 18px;
-      border-radius: 20px;
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
-
-    .detail-cards-wrap { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-
-    .detail-box {
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: #ffffff;
-    }
-
-    .icon-square {
-      width: 42px; height: 42px; border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      color: #ffffff; font-size: 1.2rem; flex-shrink: 0;
-    }
-    .ic-pink { background: #d946ef; }
-    .ic-green { background: #10b981; }
-    .ic-amber { background: #f59e0b; }
-    .ic-red { background: #ef4444; }
-    .ic-cyan { background: #06b6d4; }
-
-    .detail-text small { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 3px; }
-    .detail-text strong { font-size: 0.94rem; color: #111827; line-height: 1.35; }
-
-    .crumb-bar { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 12px; }
-    .crumb-bar span { color: #0284c7; font-weight: 600; cursor: pointer; }
-
-    .top-right-action { display: flex; justify-content: flex-end; margin-bottom: 12px; }
-    .btn-raise {
